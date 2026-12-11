@@ -1,0 +1,210 @@
+# Apartment 3D Walkthrough
+
+Interactive first-person walkthrough of the apartment floor plan
+(13.15 m × 9.30 m, 3 bedrooms, dressing room, 2 bathrooms, kitchen, living
+room, 3 balconies, 3.00 m ceilings).
+
+**Stack:** React 18 · Vite · TypeScript (strict) · Three.js · React Three Fiber ·
+Drei · React Three Rapier · Tailwind CSS
+
+## Run
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+`npm run build` type-checks and creates a production build in `dist/`;
+`npm run preview` serves it. Everything (textures, HDR environment, fonts) is
+generated in code, so the app needs no network access at runtime.
+
+## Open on a phone or tablet
+
+The app works on phones (touch controls, layout for small screens, light
+graphics preset). With the phone on the **same Wi-Fi** as the computer:
+
+```bash
+npm run dev:mobile      # Windows PowerShell: npm.cmd run dev:mobile
+```
+
+Open the `Network:` address it prints (e.g. `http://192.168.1.25:5173`) on the
+phone. If Windows Firewall asks, choose *Allow access*. Landscape gives the
+widest view.
+
+**Touch controls:** left thumb – a joystick appears where you touch, push to
+walk · right thumb – drag to look around · tap the mini-map to jump to a
+room · ⚙ opens the control panel.
+
+## Publish on GitHub Pages
+
+`.github/workflows/deploy.yml` builds and publishes the app on every push to
+`main`. One-time setup: create the repository on GitHub, then
+**Settings → Pages → Build and deployment → Source: GitHub Actions**, and push.
+The site appears at `https://<user-name>.github.io/<repository-name>/` and
+works on phones. On a free GitHub plan the repository (and so the site) must
+be public.
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| `W` `A` `S` `D` / `↑` `↓` | Walk (physical key positions – works on Arabic layouts) |
+| Mouse | Look around (click the screen to capture the mouse, `Esc` to release) |
+| `←` `→` or `Q` `E` | Turn without the mouse |
+| `Shift` / `Space` | Run / jump |
+| `N` | Day / night |
+| `G` | Graphics quality: Low → Medium → High |
+| `F` · `L` · `M` · `O` | Furniture · room labels · measurements · ambient occlusion |
+| `H` | Hide doors near me (open door leaves vanish when you walk up to them) |
+| `R` | Reset camera to the entrance |
+| `[` `]` | Slower / faster |
+| Click on the mini-map | Jump to that room |
+
+## Project structure
+
+```
+apartment-3d/
+├── index.html
+├── package.json
+├── vite.config.ts
+├── tsconfig.json / tsconfig.node.json
+├── tailwind.config.js / postcss.config.js
+└── src/
+    ├── main.tsx                     React entry point
+    ├── App.tsx                      Layout, HUD layers, keyboard shortcuts
+    ├── index.css                    Tailwind layers + UI component classes
+    ├── data/
+    │   ├── types.ts                 Rect, RoomDef, WallDef, OpeningDef …
+    │   ├── plan.ts                  ★ Room rectangles, walls, openings, spawn point
+    │   └── furnitureLayout.ts       ★ Furniture footprints (placement + collisions)
+    ├── lib/
+    │   ├── wallBuilder.ts           Splits wall runs into solids, lintels, sills, colliders
+    │   ├── textures.ts              Procedural marble / wood / tile / fabric textures
+    │   └── materials.ts             Shared PBR material library
+    ├── store/useStore.ts            Zustand store (mode, toggles, speed, teleport)
+    ├── store/touchInput.ts          Live joystick / look input from touch
+    ├── lib/device.ts                Touch-device detection
+    ├── hooks/useKeyboard.ts         Layout-independent key tracking
+    └── components/
+        ├── scene/
+        │   ├── Scene.tsx            Canvas, renderer, camera, physics world
+        │   ├── Lighting.tsx         HDR environment, sun/moon, ceiling lights
+        │   ├── Exterior.tsx         Sky, stars, host building, city blocks
+        │   ├── Effects.tsx          N8AO ambient occlusion + ACES tone mapping
+        │   ├── Player.tsx           Capsule body, WASD, PointerLockControls
+        │   ├── StaticMerge.tsx      Merges static meshes per material (performance)
+        │   └── ShadowUpdater.tsx    Re-renders shadows only when the scene changes
+        ├── apartment/
+        │   ├── Apartment.tsx        Assembles rooms, walls, colliders, overlays
+        │   ├── Room.tsx             Floor, ceiling, cove, down-light trims
+        │   ├── Wall.tsx             Solid wall pieces + parapet handrails
+        │   ├── Door.tsx             Frames, open leaves, entrance door
+        │   ├── Window.tsx           Windows and balcony sliding doors
+        │   ├── Overlays.tsx         Room labels + measurement overlay
+        │   └── TextLabel.tsx        Canvas-texture billboard (Arabic-safe)
+        ├── furniture/
+        │   ├── primitives.tsx       B / C / Cone / Blob + Chair, Wardrobe, Plant …
+        │   ├── Furniture.tsx        All rooms together (+ corridor)
+        │   ├── LivingRoom.tsx       L-sofa, TV wall, dining, entrance
+        │   ├── Bedrooms.tsx         Master, bedroom 2, bedroom 3, dressing room
+        │   ├── Kitchen.tsx          Cabinets, appliances, breakfast bar
+        │   ├── Bathrooms.tsx        Vanity, WC, shower for both bathrooms
+        │   └── Balconies.tsx        Outdoor seating + planting
+        └── ui/
+            ├── TouchControls.tsx    Phone joystick + drag-to-look
+            ├── ControlPanel.tsx     Floating panel (day/night, toggles, speed, reset)
+            ├── MiniMap.tsx          Live top-down map
+            └── Hud.tsx              Room card, crosshair, start overlay
+```
+
+## Coordinate system
+
+Metres. Origin = outer north-west corner of the dressing room (top-left of the
+plan). `+X` = east (right on the plan), `+Z` = south (down on the plan), `+Y` = up.
+
+**Mirroring.** The 3D apartment is built as a mirror image (left↔right) of the
+drawing, so that walking in through the entrance door every room is on your
+left and the entrance door sits at the left end of its wall. All data stays
+in drawing ("plan") coordinates; `MIRROR_X` in `src/data/plan.ts` switches
+the mirror on or off, and `toWorldX` / `toWorldRect` convert plan → world.
+The tables below are in plan coordinates.
+
+### Room coordinates (clear interior, `[x1, z1] → [x2, z2]`)
+
+| Room | Plan label | From | To | Size |
+| --- | --- | --- | --- | --- |
+| Living room | معيشة | 8.95, 1.60 | 12.95, 7.95 | 4.00 × 6.35 |
+| Corridor | – | 4.10, 3.35 | 8.95, 4.35 | 1.00 wide |
+| Kitchen | مطبخ | 5.95, 1.35 | 8.85, 3.25 | 2.90 × 1.90 |
+| Bathroom 1 | حمام 1 | 4.10, 1.35 | 5.85, 3.25 | 1.75 × 1.90 |
+| Bathroom 2 | حمام 2 | 2.40, 0.20 | 4.75, 1.50 | 2.35 × 1.30 |
+| Dressing room | تبديل ملابس | 0.10, 0.10 | 2.30, 1.50 | 2.20 × 1.40 |
+| Bedroom 3 (master suite) | غرفة 3 | 0.10, 1.60 | 4.00, 4.35 | 3.90 × 2.75 |
+| Room 1 (TV lounge) | غرفة 1 | 5.35, 4.45 | 8.85, 9.05 | 3.50 × 4.60 |
+| Bedroom 2 | غرفة 2 | 1.75, 4.45 | 5.25, 8.20 | 3.50 × 3.75 |
+| Balcony 1 | بلكونة 1 | 8.95, 8.05 | 12.95, 9.20 | 4.00 × 1.15 |
+| Balcony 2 (strip) | بلكونة 2 | 0.75, 8.30 | 5.25, 9.20 | 4.50 × 0.90 |
+| Balcony 2 (leg) | | 0.75, 7.50 | 1.65, 8.30 | 0.90 wide, 1.70 overall |
+| Balcony 3 | بلكونة 3 | 0.10, 4.45 | 1.65, 5.45 | 1.55 × 1.00 |
+
+Walls, doors, windows and sliders are listed with comments in
+`src/data/plan.ts`; furniture footprints in `src/data/furnitureLayout.ts`.
+
+### Camera
+
+Perspective, 70° FOV, eye height 1.62 m. Spawn (plan coordinates):
+`x 12.32, z 2.00`, just inside the entrance door, looking into the apartment;
+because of the mirroring, all rooms are on your left.
+
+
+## Room uses
+
+- **Living room:** classic "انتريه" sitting set (3-seat sofa, two armchairs,
+  coffee table, side tables) facing the TV wall; 6-seat dining near the kitchen.
+- **Room 1 (the room with the window):** TV lounge — corner sofa ("ركنة") along
+  the west wall and under the window, 64" TV (1.42 × 0.80 m) on the east wall.
+- **Bedroom 3 = master suite:** the dressing room and bathroom 2 open off it.
+  Queen bed with its headboard on the wall facing the room's door, 55" TV on
+  the door wall opposite the bed. A king bed does not fit: the 2.75 m room
+  needs ≥ 0.55 m walkways on both sides to reach the dressing room, the
+  bathroom and the balcony.
+- **Bedroom 2:** queen bed, wardrobe, study desk.
+- **Kitchen (no table):** refrigerator + upright deep freezer side by side on
+  the wall on your right as you enter; counter run under the window with
+  drawers, sink, dishwasher and a built-in gas hob with its built-in oven
+  below and hood above; counter return + tall column with built-in microwave.
+
+## Notes on the plan interpretation
+
+- Scale was taken from the printed overall dimensions (≈ 103 px/m). Room sizes
+  use the printed clear dimensions; partitions are 0.10 m, the east wall 0.20 m
+  and the entrance wall 0.30 m, which closes exactly on 13.15 m and 9.30 m.
+- The printed dimensions of balcony 2 do not close exactly (4.45 m strip vs.
+  the 3.50 m room + 0.90 m leg + wall); the strip is modelled 5 cm longer.
+- Door positions and swing directions follow the arcs on the plan. Window sill
+  heights and door heights (2.10 m) are assumptions – the plan does not give them.
+- The hatched box north of the kitchen is treated as a light well: the kitchen
+  and both bathroom windows open onto it.
+
+## Changing things
+
+- **Move a wall / door:** edit `WALLS` in `src/data/plan.ts`. Geometry,
+  collisions and the mini-map all regenerate from it.
+- **Move furniture:** edit the coordinates in the room component and the
+  matching footprint in `furnitureLayout.ts` (collision box).
+- **Finishes:** colours and roughness live in `src/lib/materials.ts`.
+- **Performance:** if walking stutters, set *Graphics quality* to **Low** (`G`)
+  and keep ambient occlusion off. Presets live in `QUALITY` in
+  `src/store/useStore.ts`.
+
+## Performance design
+
+- `StaticMerge` bakes the ~1,100 modelled pieces into one mesh per material,
+  which takes a frame from ~1,170 draw calls to ~100.
+- `ShadowUpdater` renders shadow maps only when something changes (day/night,
+  furniture, quality) instead of every frame.
+- By day there are no interior point lights (sun + sky only). At night they
+  are added on Medium/High; on Low a single warm fill light replaces them.
+- Quality presets: Low (0.75× resolution, 1024 px sun shadows), Medium
+  (1×, 2048 px, default), High (up to 1.75×, 4096 px, shadowed night lights).
+- Ambient occlusion is off by default (`O` to switch it on).
