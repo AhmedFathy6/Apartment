@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #14100c;
+  /* phones: no pull-to-refresh, no bounce, no grey tap flash */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  height: 100dvh; /* excludes mobile browser toolbars */
+}
+
+canvas {
+  touch-action: none;
+}
+
+body {
+  @apply font-sans text-sand-50 antialiased;
+  user-select: none;
+}
+
+@layer components {
+  /* Frosted-glass card used by every floating UI element. */
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-walnut-900/75 shadow-panel backdrop-blur-md;
+  }
+  .kbd {
+    @apply inline-flex min-w-[1.5rem] items-center justify-center rounded-md border border-white/20 bg-white/10 px-1.5 py-0.5 text-[11px] font-semibold text-sand-100;
+  }
+}
+
+/* Range slider (camera speed) */
+input[type='range'] {
+  @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-white/15;
+}
+input[type='range']::-webkit-slider-thumb {
+  @apply h-4 w-4 appearance-none rounded-full bg-brass;
+}
+input[type='range']::-moz-range-thumb {
+  @apply h-4 w-4 rounded-full border-0 bg-brass;
+}
