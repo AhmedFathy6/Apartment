@@ -9,7 +9,7 @@ import { useStore } from '../../store/useStore';
 import { Furniture } from '../furniture/Furniture';
 import { StaticMerge } from '../scene/StaticMerge';
 import { DoorLeaf } from './Door';
-import { Measurements, RoomLabels } from './Overlays';
+import { FurnitureDims, Measurements, RoomLabels } from './Overlays';
 import { Room } from './Room';
 import { Wall } from './Wall';
 
@@ -58,6 +58,7 @@ export function Apartment(): JSX.Element {
   const showFurniture = useStore((s) => s.showFurniture);
   const showLabels = useStore((s) => s.showLabels);
   const showMeasurements = useStore((s) => s.showMeasurements);
+  const showFurnitureDims = useStore((s) => s.showFurnitureDims);
 
   const walls = useMemo(() => getBuiltWalls(), []);
   const wallColliders = useMemo(() => walls.flatMap((w) => w.colliders), [walls]);
@@ -122,6 +123,7 @@ export function Apartment(): JSX.Element {
       {/* Overlays are placed in world space so their text is never mirrored. */}
       {showLabels && <RoomLabels />}
       {showMeasurements && <Measurements />}
+      {showFurniture && showFurnitureDims && <FurnitureDims />}
     </group>
   );
 }

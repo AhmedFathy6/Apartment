@@ -3,6 +3,7 @@ import { Canvas, useThree } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
 import { ACESFilmicToneMapping, PCFSoftShadowMap, PerspectiveCamera, SRGBColorSpace } from 'three';
 import { SPAWN_WORLD } from '../../data/plan';
+import { applyStyle } from '../../lib/styles';
 import { QUALITY, useStore } from '../../store/useStore';
 import { Apartment } from '../apartment/Apartment';
 import { Effects } from './Effects';
@@ -30,6 +31,13 @@ function AdaptiveFov(): null {
     camera.fov = Math.min(100, Math.max(BASE_FOV, needed));
     camera.updateProjectionMatrix();
   }, [camera, width, height]);
+  return null;
+}
+
+/** Applies the chosen furniture design style to the shared materials. */
+function StyleManager(): null {
+  const style = useStore((s) => s.style);
+  useEffect(() => applyStyle(style), [style]);
   return null;
 }
 
@@ -62,6 +70,7 @@ export function Scene(): JSX.Element {
       }}
     >
       <AdaptiveFov />
+      <StyleManager />
       <ShadowUpdater />
       <Lighting />
       <Exterior />

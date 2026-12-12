@@ -1,4 +1,5 @@
 import { ROOMS, toWorldRect, toWorldX } from '../../data/plan';
+import { FURNITURE } from '../../data/furnitureLayout';
 import type { Rect } from '../../data/types';
 import { M } from '../../lib/materials';
 import { B } from '../furniture/primitives';
@@ -71,6 +72,51 @@ export function Measurements(): JSX.Element {
           );
         }),
       )}
+    </group>
+  );
+}
+
+const OUTLINE = 0.012; // half-width of a footprint outline line
+const cm = (m: number): number => Math.round(m * 100);
+
+/**
+ * Furniture-size overlay (toggle: "Furniture sizes"): for every furniture
+ * piece listed in data/furnitureLayout.ts, its footprint is outlined on the
+ * floor and a label shows   length × depth × height   in centimetres,
+ * with the piece's Arabic name underneath.
+ */
+export function FurnitureDims(): JSX.Element {
+  return (
+    <group name="furniture-dims">
+      {FURNITURE.map((f) => {
+        const [x1, z1, x2, z2] = f.rect;
+        const a = cm(x2 - x1);
+        const b = cm(z2 - z1);
+        const [long, short] = a >= b ? [a, b] : [b, a];
+        const h = cm(f.height);
+        const title = h >= 10 ? `${long} × ${short} × ${h} cm` : `${long} × ${short} cm`;
+        const edges: Rect[] = [
+          [x1, z1 - OUTLINE, x2, z1 + OUTLINE],
+          [x1, z2 - OUTLINE, x2, z2 + OUTLINE],
+          [x1 - OUTLINE, z1, x1 + OUTLINE, z2],
+          [x2 - OUTLINE, z1, x2 + OUTLINE, z2],
+        ];
+        return (
+          <group key={f.id}>
+            {edges.map((e, i) => (
+              <B key={i} r={toWorldRect(e)} y={[0.015, 0.03]} m={M.furnitureDim} cast={false} />
+            ))}
+            <TextLabel
+              position={[toWorldX((x1 + x2) / 2), Math.min(f.height, 2.2) + 0.28, (z1 + z2) / 2]}
+              title={title}
+              subtitle={f.labelAr}
+              width={0.62}
+              accent="#38bdf8"
+              hideWithin={0.55}
+            />
+          </group>
+        );
+      })}
     </group>
   );
 }

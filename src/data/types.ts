@@ -90,6 +90,8 @@ export interface FurnitureItem {
   id: string;
   room: string;
   label: string;
+  /** Arabic name, shown in the furniture-size overlay. */
+  labelAr: string;
   rect: Rect;
   height: number;
   /** Solid items get a physics collider; small/low pieces stay walk-through. */

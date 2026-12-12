@@ -1,6 +1,20 @@
 import { create } from 'zustand';
 import { SPAWN_WORLD } from '../data/plan';
 import { IS_TOUCH } from '../lib/device';
+import { DEFAULT_STYLE, STYLES } from '../lib/styles';
+import type { StyleId } from '../lib/styles';
+
+const STYLE_KEY = 'apartment3d.style';
+/** Last chosen design style, remembered in this browser (storage may be unavailable). */
+function savedStyle(): StyleId {
+  try {
+    const v = window.localStorage.getItem(STYLE_KEY);
+    if (v && STYLES.some((s) => s.id === v)) return v as StyleId;
+  } catch {
+    /* private mode etc. */
+  }
+  return DEFAULT_STYLE;
+}
 
 export type LightMode = 'day' | 'night';
 
@@ -37,6 +51,10 @@ interface AppState {
   showFurniture: boolean;
   showLabels: boolean;
   showMeasurements: boolean;
+  /** Furniture footprints + width × depth × height labels in cm. */
+  showFurnitureDims: boolean;
+  /** Furniture design style (materials palette). */
+  style: StyleId;
   /** Interior door leaves disappear when the player is near them. */
   autoHideDoors: boolean;
   /** Screen-space ambient occlusion (post-processing). */
@@ -55,6 +73,9 @@ interface AppState {
   toggleFurniture: () => void;
   toggleLabels: () => void;
   toggleMeasurements: () => void;
+  toggleFurnitureDims: () => void;
+  setStyle: (style: StyleId) => void;
+  cycleStyle: () => void;
   toggleAutoHideDoors: () => void;
   toggleAmbientOcclusion: () => void;
   setQuality: (quality: Quality) => void;
@@ -74,6 +95,8 @@ export const useStore = create<AppState>((set) => ({
   showFurniture: true,
   showLabels: true,
   showMeasurements: false,
+  showFurnitureDims: false,
+  style: savedStyle(),
   autoHideDoors: true,
   ambientOcclusion: false,
   quality: IS_TOUCH ? 'low' : 'medium', // phones start on the light preset
@@ -86,6 +109,19 @@ export const useStore = create<AppState>((set) => ({
   toggleFurniture: () => set((s) => ({ showFurniture: !s.showFurniture })),
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
   toggleMeasurements: () => set((s) => ({ showMeasurements: !s.showMeasurements })),
+  toggleFurnitureDims: () => set((s) => ({ showFurnitureDims: !s.showFurnitureDims })),
+  setStyle: (style) => {
+    try {
+      window.localStorage.setItem(STYLE_KEY, style);
+    } catch {
+      /* not critical */
+    }
+    set({ style });
+  },
+  cycleStyle: () => {
+    const i = STYLES.findIndex((s) => s.id === useStore.getState().style);
+    useStore.getState().setStyle(STYLES[(i + 1) % STYLES.length].id);
+  },
   toggleAutoHideDoors: () => set((s) => ({ autoHideDoors: !s.autoHideDoors })),
   toggleAmbientOcclusion: () => set((s) => ({ ambientOcclusion: !s.ambientOcclusion })),
   setQuality: (quality) => set({ quality }),

@@ -103,6 +103,8 @@ export const M = {
 
   // ---- Overlays ------------------------------------------------------------------
   dimension: new MeshBasicMaterial({ color: '#a855f7', toneMapped: false }),
+  /** Furniture footprint outlines ("Furniture sizes" overlay). */
+  furnitureDim: new MeshBasicMaterial({ color: '#0ea5e9', toneMapped: false }),
 } as const;
 
 /** Emissive strength of fixtures in each lighting mode (see Lighting.tsx). */
@@ -122,12 +124,31 @@ const FLOOR_SOURCES: Record<FloorKind, { map: Texture; roughness: number; envMap
   outdoor: { map: tileTexture('#b9a48c', '#8c7b68', 4, 1.2, 47), roughness: 0.8, envMapIntensity: 0.5 },
 };
 
+/** Wood floors created so far — re-textured when the design style changes. */
+const woodFloors: { material: MeshStandardMaterial; width: number; depth: number }[] = [];
+
+/** Tiled copy of a floor texture covering width × depth metres at true scale. */
+function tiled(source: Texture, width: number, depth: number): Texture {
+  const map = source.clone();
+  const meters = (source.userData as { meters: number }).meters;
+  map.repeat.set(width / meters, depth / meters);
+  map.needsUpdate = true;
+  return map;
+}
+
 /** Floor material whose texture tiles at true scale over a width × depth metre slab. */
 export function createFloorMaterial(kind: FloorKind, width: number, depth: number): MeshStandardMaterial {
   const source = FLOOR_SOURCES[kind];
-  const map = source.map.clone();
-  const meters = (source.map.userData as { meters: number }).meters;
-  map.repeat.set(width / meters, depth / meters);
-  map.needsUpdate = true;
-  return std({ map, roughness: source.roughness, envMapIntensity: source.envMapIntensity });
+  const material = std({ map: tiled(source.map, width, depth), roughness: source.roughness, envMapIntensity: source.envMapIntensity });
+  if (kind === 'wood') woodFloors.push({ material, width, depth });
+  return material;
+}
+
+/** Swaps the parquet texture of every wood floor (used by the design styles). */
+export function setWoodFloorTexture(source: Texture): void {
+  FLOOR_SOURCES.wood.map = source;
+  for (const floor of woodFloors) {
+    floor.material.map?.dispose();
+    floor.material.map = tiled(source, floor.width, floor.depth);
+  }
 }

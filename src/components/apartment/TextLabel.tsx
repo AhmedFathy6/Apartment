@@ -49,12 +49,16 @@ export function TextLabel({ position, title, subtitle, width = 1.1, accent = '#c
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    // Lines containing Arabic are laid out right-to-left so mixed text reads correctly.
+    const dir = (text: string): CanvasDirection => (/[\u0600-\u06FF]/.test(text) ? 'rtl' : 'ltr');
     ctx.fillStyle = '#faf7f2';
     ctx.font = '600 54px "Segoe UI", Tahoma, Arial, sans-serif';
+    ctx.direction = dir(title);
     ctx.fillText(title, w / 2, subtitle ? 62 : h / 2 + 2, w - 40);
     if (subtitle) {
       ctx.fillStyle = accent;
       ctx.font = '500 34px "Segoe UI", Tahoma, Arial, sans-serif';
+      ctx.direction = dir(subtitle);
       ctx.fillText(subtitle, w / 2, 126, w - 40);
     }
 

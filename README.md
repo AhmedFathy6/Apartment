@@ -56,6 +56,8 @@ be public.
 | `G` | Graphics quality: Low → Medium → High |
 | `F` · `L` · `M` · `O` | Furniture · room labels · measurements · ambient occlusion |
 | `H` | Hide doors near me (open door leaves vanish when you walk up to them) |
+| `T` | Next furniture design style |
+| `C` | Furniture sizes in cm (footprint outline + L × D × H label) |
 | `R` | Reset camera to the entrance |
 | `[` `]` | Slower / faster |
 | Click on the mini-map | Jump to that room |
@@ -156,6 +158,27 @@ Perspective, 70° FOV, eye height 1.62 m. Spawn (plan coordinates):
 `x 12.32, z 2.00`, just inside the entrance door, looking into the apartment;
 because of the mirroring, all rooms are on your left.
 
+
+## Furniture design styles
+
+Five modern styles, chosen in the control panel (or `T`); the choice is
+remembered in the browser. A style re-colours the shared materials —
+upholstery, accent fabrics, woods, lacquers, metal, wall paint and parquet —
+so every room changes at once. Defined in `src/lib/styles.ts`:
+
+| Style | Character |
+| --- | --- |
+| Warm Modern · مودرن دافئ | walnut, greige fabrics, brushed brass |
+| Scandinavian Light · سكندنافي فاتح | birch, soft greys, black metal |
+| Dark Luxury · فخم داكن | ebony, charcoal velvet, gold, jewel tones |
+| Japandi · جاباندي | natural ash, linen, olive + terracotta, matte black |
+| Contemporary Grey · معاصر رمادي | cool greys, navy, chrome, grey oak |
+
+## Furniture sizes
+
+"Furniture sizes (cm)" (or `C`) outlines the footprint of every piece listed
+in `src/data/furnitureLayout.ts` and labels it `length × depth × height cm`
+with its Arabic name.
 
 ## Room uses
 
