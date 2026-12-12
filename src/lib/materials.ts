@@ -105,6 +105,8 @@ export const M = {
   dimension: new MeshBasicMaterial({ color: '#a855f7', toneMapped: false }),
   /** Furniture footprint outlines ("Furniture sizes" overlay). */
   furnitureDim: new MeshBasicMaterial({ color: '#0ea5e9', toneMapped: false }),
+  /** Appliance / kitchen-front outlines ("Appliances & kitchen fronts" overlay). */
+  detailDim: new MeshBasicMaterial({ color: '#f97316', toneMapped: false }),
 } as const;
 
 /** Emissive strength of fixtures in each lighting mode (see Lighting.tsx). */

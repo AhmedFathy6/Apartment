@@ -58,6 +58,7 @@ be public.
 | `H` | Hide doors near me (open door leaves vanish when you walk up to them) |
 | `T` | Next furniture design style |
 | `C` | Furniture sizes in cm (footprint outline + L × D × H label) |
+| `K` | Appliances & kitchen fronts in cm (fridge, freezer, oven, hob, dishwasher, microwave, hood, sink, TVs, every cabinet door / drawer) |
 | `R` | Reset camera to the entrance |
 | `[` `]` | Slower / faster |
 | Click on the mini-map | Jump to that room |
@@ -78,7 +79,9 @@ apartment-3d/
     ├── data/
     │   ├── types.ts                 Rect, RoomDef, WallDef, OpeningDef …
     │   ├── plan.ts                  ★ Room rectangles, walls, openings, spawn point
-    │   └── furnitureLayout.ts       ★ Furniture footprints (placement + collisions)
+    │   ├── furnitureLayout.ts       ★ Furniture footprints (placement + collisions)
+    │   ├── furnitureForms.ts        Furniture shapes per design style
+    │   └── detailDims.ts            Appliance + kitchen-front sizes
     ├── lib/
     │   ├── wallBuilder.ts           Splits wall runs into solids, lintels, sills, colliders
     │   ├── textures.ts              Procedural marble / wood / tile / fabric textures
@@ -106,6 +109,7 @@ apartment-3d/
         │   └── TextLabel.tsx        Canvas-texture billboard (Arabic-safe)
         ├── furniture/
         │   ├── primitives.tsx       B / C / Cone / Blob + Chair, Wardrobe, Plant …
+        │   ├── StyledPieces.tsx     Sofa, coffee table, bed, nightstand, dining set per style
         │   ├── Furniture.tsx        All rooms together (+ corridor)
         │   ├── LivingRoom.tsx       L-sofa, TV wall, dining, entrance
         │   ├── Bedrooms.tsx         Master, bedroom 2, bedroom 3, dressing room
@@ -162,23 +166,36 @@ because of the mirroring, all rooms are on your left.
 ## Furniture design styles
 
 Five modern styles, chosen in the control panel (or `T`); the choice is
-remembered in the browser. A style re-colours the shared materials —
-upholstery, accent fabrics, woods, lacquers, metal, wall paint and parquet —
-so every room changes at once. Defined in `src/lib/styles.ts`:
+remembered in the browser. A style changes both the **colours** (upholstery,
+accent fabrics, woods, lacquers, metal, wall paint, parquet — `src/lib/styles.ts`)
+and the **shapes** of the main pieces — sofas, armchairs, corner sofa, coffee
+tables, dining table and chairs, beds and nightstands
+(`src/data/furnitureForms.ts` + `src/components/furniture/StyledPieces.tsx`).
+Footprints stay identical, so walkways and collisions are the same in every
+style.
 
 | Style | Character |
 | --- | --- |
-| Warm Modern · مودرن دافئ | walnut, greige fabrics, brushed brass |
-| Scandinavian Light · سكندنافي فاتح | birch, soft greys, black metal |
-| Dark Luxury · فخم داكن | ebony, charcoal velvet, gold, jewel tones |
-| Japandi · جاباندي | natural ash, linen, olive + terracotta, matte black |
-| Contemporary Grey · معاصر رمادي | cool greys, navy, chrome, grey oak |
+| Warm Modern · مودرن دافئ | solid sofas on recessed plinths, upholstered panel headboard, marble-block table, pedestal dining · walnut, greige, brass |
+| Scandinavian Light · سكندنافي فاتح | slim sofas on tapered wood legs, slatted wooden bed, round oak table, spindle chairs · birch, soft greys, black metal |
+| Dark Luxury · فخم داكن | channel-tufted backs, rolled arms, tall wingback headboard, marble drums, high-back chairs on gold legs · ebony, charcoal velvet, gold |
+| Japandi · جاباندي | low sofas on wood platforms, floor-level platform bed, low slatted table, trestle dining · ash, linen, olive, terracotta |
+| Contemporary Grey · معاصر رمادي | modular block sofas on metal sleds, floating bed with LED glow, glass tables, cantilever chairs · greys, navy, chrome |
 
 ## Furniture sizes
 
 "Furniture sizes (cm)" (or `C`) outlines the footprint of every piece listed
 in `src/data/furnitureLayout.ts` and labels it `length × depth × height cm`
 with its Arabic name.
+
+## Appliances & kitchen fronts
+
+"Appliances & kitchen fronts (cm)" (or `K`) outlines in orange and labels:
+appliances as width × depth × height (fridge 66 × 66 × 185, deep freezer
+58 × 66 × 185, built-in oven 60 × 55 × 62, dishwasher 60 × 57 × 84, built-in
+microwave 56 × 40 × 46, hood 60 × 45 × 128 incl. chimney), the hob and sink as
+width × depth, TV screens as width × height, and every kitchen door / drawer
+front as width × height of one front. Data: `src/data/detailDims.ts`.
 
 ## Room uses
 

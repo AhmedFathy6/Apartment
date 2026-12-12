@@ -1,5 +1,7 @@
 import { M } from '../../lib/materials';
+import { NIGHTSTAND, SOFA } from '../../data/furnitureForms';
 import { B, Blob, Books, C, Chair, Cone, Curtain, Plant, TableLamp, Wardrobe } from './primitives';
+import { Bed, CoffeeTable, Nightstand, Sofa, useStyle } from './StyledPieces';
 
 /**
  * ROOM 1 · TV LOUNGE — clear 3.50 × 4.60 m, x 5.35…8.85, z 4.45…9.05
@@ -9,50 +11,21 @@ import { B, Blob, Books, C, Chair, Cone, Curtain, Plant, TableLamp, Wardrobe } f
  *   door, which keeps its swing area clear.
  */
 export function TvLounge(): JSX.Element {
+  const sofa = SOFA[useStyle()];
   return (
     <group name="furniture-tv-lounge">
       <B r={[6.3, 6.2, 8.4, 8.6]} y={[0, 0.012]} m={M.rugDark} cast={false} />
 
-      {/* --- L-sofa: long side on the west wall (x 5.35–6.30, z 5.85–9.05) --- */}
-      <B r={[5.4, 5.9, 6.25, 9.0]} y={[0, 0.07]} m={M.lacquerDark} />
-      <B r={[6.25, 8.15, 7.7, 9.0]} y={[0, 0.07]} m={M.lacquerDark} />
-      <B r={[5.35, 6.0, 6.3, 9.05]} y={[0.07, 0.4]} m={M.fabricDark} />
-      <B r={[5.35, 6.0, 5.55, 9.05]} y={[0.4, 0.85]} m={M.fabricDark} />
-      <B r={[5.35, 5.85, 6.3, 6.0]} y={[0.07, 0.62]} m={M.fabricDark} />
-      {/* return under the window (back 0.85 m < sill 0.90 m) */}
-      <B r={[6.3, 8.1, 7.6, 9.05]} y={[0.07, 0.4]} m={M.fabricDark} />
-      <B r={[5.55, 8.85, 7.6, 9.05]} y={[0.4, 0.85]} m={M.fabricDark} />
-      <B r={[7.6, 8.1, 7.75, 9.05]} y={[0.07, 0.62]} m={M.fabricDark} />
-      {[6.02, 6.93, 7.84].map((z) => (
-        <B key={z} r={[5.57, z, 6.28, z + 0.89]} y={[0.4, 0.54]} m={M.fabricDark} />
-      ))}
-      {[6.3, 6.95].map((x) => (
-        <B key={x} r={[x, 8.12, x + 0.63, 8.83]} y={[0.4, 0.54]} m={M.fabricDark} />
-      ))}
-      {[6.05, 6.95].map((z) => (
-        <B key={z} r={[5.55, z, 5.73, z + 0.84]} y={[0.54, 0.88]} m={M.fabricDark} />
-      ))}
-      {[5.75, 6.65].map((x) => (
-        <B key={x} r={[x, 8.67, x + 0.84, 8.85]} y={[0.54, 0.88]} m={M.fabricDark} />
-      ))}
-      <B r={[5.73, 6.2, 5.85, 6.6]} y={[0.54, 0.84]} m={M.fabricMustard} />
-      <B r={[5.73, 8.25, 5.85, 8.65]} y={[0.54, 0.84]} m={M.fabricTerracotta} />
-      <B r={[7.1, 8.55, 7.5, 8.67]} y={[0.54, 0.84]} m={M.fabricSage} />
-      <B r={[5.6, 7.3, 6.25, 7.8]} y={[0.54, 0.555]} m={M.linen} cast={false} />
+      {/* --- L-shaped corner sofa (shape follows the design style) ------- */}
+      {/* long side on the west wall (x 5.35–6.30, z 5.85–9.05), facing east */}
+      <Sofa at={[5.825, 7.45]} ry={Math.PI / 2} len={3.2} depth={0.95} seats={3} armLeft={false} pillows={[M.fabricMustard, M.fabricTerracotta]} />
+      {/* return under the window (x 6.30–7.75, z 8.10–9.05), facing north */}
+      <Sofa at={[7.025, 8.575]} ry={Math.PI} len={1.45} depth={0.95} seats={2} armRight={false} />
+      {/* back piece closing the corner along the south wall */}
+      <B r={[5.35 + sofa.backD, 9.05 - sofa.backD, 6.3, 9.05]} y={[sofa.legH, sofa.backH]} m={M.fabric} />
 
       {/* --- Coffee table 0.80 × 0.80 m ------------------------------------ */}
-      <B r={[6.7, 6.9, 7.5, 7.7]} y={[0.36, 0.4]} m={M.oak} />
-      <B r={[6.76, 6.96, 7.44, 7.64]} y={[0.12, 0.15]} m={M.oak} />
-      {([
-        [6.72, 6.92],
-        [7.44, 6.92],
-        [6.72, 7.64],
-        [7.44, 7.64],
-      ] as const).map(([x, z]) => (
-        <B key={`${x}${z}`} r={[x, z, x + 0.04, z + 0.04]} y={[0, 0.36]} m={M.blackMetal} />
-      ))}
-      <C at={[7.25, 7.15]} y={[0.4, 0.42]} rad={0.12} m={M.brass} />
-      <B r={[6.85, 7.35, 7.15, 7.55]} y={[0.4, 0.43]} m={M.fabricTeal} cast={false} />
+      <CoffeeTable r={[6.7, 6.9, 7.5, 7.7]} />
 
       {/* --- 64" TV wall on the east wall (TV 1.42 × 0.80 m) --------------- */}
       <B r={[8.8, 6.1, 8.85, 8.5]} y={[0, 2.6]} m={M.walnut} />
@@ -91,34 +64,25 @@ export function TvLounge(): JSX.Element {
  *   wall, study desk on the east wall, balcony slider on the south wall.
  */
 export function Bedroom2(): JSX.Element {
+  const nightH = NIGHTSTAND[useStyle()].h;
   return (
     <group name="furniture-bedroom2">
       <B r={[2.5, 5.5, 4.4, 7.75]} y={[0, 0.012]} m={M.rugDark} cast={false} />
 
-      {/* Headboard + bed */}
-      <B r={[1.75, 5.55, 1.83, 7.65]} y={[0.05, 1.2]} m={M.fabricSage} />
-      <B r={[1.83, 5.8, 3.9, 7.4]} y={[0.1, 0.32]} m={M.oak} />
-      <B r={[1.89, 5.86, 3.84, 7.34]} y={[0, 0.1]} m={M.lacquerDark} />
-      <B r={[1.84, 5.84, 3.86, 7.36]} y={[0.32, 0.56]} m={M.linen} />
-      <B r={[2.45, 5.82, 3.88, 7.38]} y={[0.56, 0.61]} m={M.linen} />
-      <B r={[3.3, 5.81, 3.7, 7.39]} y={[0.61, 0.63]} m={M.fabricSage} cast={false} />
-      {[5.95, 6.68].map((z) => (
-        <B key={z} r={[1.9, z, 2.36, z + 0.58]} y={[0.56, 0.7]} m={M.linen} />
-      ))}
-      <B r={[2.2, 6.38, 2.4, 6.82]} y={[0.58, 0.84]} m={M.fabricMustard} />
+      {/* Queen bed 1.60 × 2.00 (shape follows the design style) */}
+      <Bed wallX={1.75} footX={3.9} z1={5.8} z2={7.4} panel={[5.55, 7.65]} />
 
       {/* Nightstands + lamps */}
       {[5.3, 7.45].map((z) => (
         <group key={z}>
-          <B r={[1.75, z, 2.2, z + 0.45]} y={[0.12, 0.5]} m={M.oak} />
-          <B r={[2.2, z + 0.02, 2.202, z + 0.43]} y={[0.3, 0.305]} m={M.blackMetal} cast={false} />
-          <TableLamp at={[1.95, z + 0.22]} base={0.5} />
+          <Nightstand r={[1.75, z, 2.2, z + 0.45]} />
+          <TableLamp at={[1.95, z + 0.22]} base={nightH} />
         </group>
       ))}
 
       {/* Art above the bed */}
-      <B r={[1.752, 6.1, 1.765, 7.1]} y={[1.45, 2.1]} m={M.blackMetal} />
-      <B r={[1.765, 6.13, 1.772, 7.07]} y={[1.48, 2.07]} m={M.fabricTerracotta} cast={false} />
+      <B r={[1.752, 6.1, 1.765, 7.1]} y={[1.55, 2.2]} m={M.blackMetal} />
+      <B r={[1.765, 6.13, 1.772, 7.07]} y={[1.58, 2.17]} m={M.fabricTerracotta} cast={false} />
 
       {/* Wardrobe 2.25 m, four doors */}
       <Wardrobe r={[1.75, 4.45, 4.0, 5.05]} h={2.7} front="south" doors={4} body={M.lacquer} />
@@ -160,31 +124,13 @@ export function MasterSuite(): JSX.Element {
     <group name="furniture-master">
       <B r={[1.5, 2.0, 3.4, 3.95]} y={[0, 0.012]} m={M.rug} cast={false} />
 
-      {/* Upholstered headboard wall with channel tufting */}
-      <B r={[0.1, 1.7, 0.18, 4.25]} y={[0.05, 1.3]} m={M.fabricDark} />
-      {[2.34, 2.98, 3.62].map((z) => (
-        <B key={z} r={[0.18, z, 0.185, z + 0.006]} y={[0.05, 1.3]} m={M.lacquerDark} cast={false} />
-      ))}
-
-      {/* Queen bed: frame, mattress, bedding, pillows */}
-      <B r={[0.18, 2.18, 2.2, 3.78]} y={[0.1, 0.34]} m={M.walnut} />
-      <B r={[0.24, 2.24, 2.14, 3.72]} y={[0, 0.1]} m={M.lacquerDark} />
-      <B r={[0.19, 2.22, 2.18, 3.74]} y={[0.34, 0.58]} m={M.linen} />
-      <B r={[0.85, 2.2, 2.2, 3.76]} y={[0.58, 0.63]} m={M.fabric} />
-      <B r={[1.75, 2.19, 2.21, 3.77]} y={[0.63, 0.65]} m={M.fabricTerracotta} cast={false} />
-      {[2.3, 3.02].map((z) => (
-        <group key={z}>
-          <B r={[0.24, z, 0.68, z + 0.66]} y={[0.58, 0.72]} m={M.linen} />
-          <B r={[0.66, z + 0.1, 0.84, z + 0.56]} y={[0.6, 0.86]} m={M.fabricSage} />
-        </group>
-      ))}
+      {/* Queen bed with its headboard on the wall facing the door (shape follows the style) */}
+      <Bed wallX={0.1} footX={2.2} z1={2.18} z2={3.78} panel={[1.7, 4.25]} />
 
       {/* Nightstands with pendant lights */}
       {[1.66, 3.85].map((z) => (
         <group key={z}>
-          <B r={[0.1, z, 0.5, z + 0.42]} y={[0.14, 0.5]} m={M.walnut} />
-          <B r={[0.1, z, 0.5, z + 0.42]} y={[0.5, 0.52]} m={M.marble} />
-          <B r={[0.5, z + 0.02, 0.502, z + 0.4]} y={[0.31, 0.315]} m={M.brass} cast={false} />
+          <Nightstand r={[0.1, z, 0.5, z + 0.42]} />
           <Blob at={[0.3, 1.45, z + 0.21]} rad={0.08} m={M.led} />
           <C at={[0.3, z + 0.21]} y={[1.52, 2.84]} rad={0.004} m={M.brass} cast={false} />
         </group>

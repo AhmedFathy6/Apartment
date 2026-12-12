@@ -48,6 +48,9 @@ export default function App(): JSX.Element {
         case 'KeyC':
           s.toggleFurnitureDims();
           break;
+        case 'KeyK':
+          s.toggleDetailDims();
+          break;
         case 'KeyH':
           s.toggleAutoHideDoors();
           break;

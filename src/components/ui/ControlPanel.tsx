@@ -164,6 +164,7 @@ export function ControlPanel(): JSX.Element {
             <ToggleRow label="Room labels" hint="L" checked={s.showLabels} onChange={s.toggleLabels} />
             <ToggleRow label="Room measurements" hint="M" checked={s.showMeasurements} onChange={s.toggleMeasurements} />
             <ToggleRow label="Furniture sizes (cm)" hint="C" checked={s.showFurnitureDims} onChange={s.toggleFurnitureDims} />
+            <ToggleRow label="Appliances & kitchen fronts (cm)" hint="K" checked={s.showDetailDims} onChange={s.toggleDetailDims} />
             <ToggleRow label="Hide doors near me" hint="H" checked={s.autoHideDoors} onChange={s.toggleAutoHideDoors} />
             <ToggleRow label="Ambient occlusion" hint="O" checked={s.ambientOcclusion} onChange={s.toggleAmbientOcclusion} />
           </div>

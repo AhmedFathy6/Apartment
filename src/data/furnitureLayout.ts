@@ -18,35 +18,36 @@ import type { FurnitureItem } from './types';
  */
 export const FURNITURE: readonly FurnitureItem[] = [
   // ---- Living room (4.00 × 6.35): "انتريه" sitting set -----------------
-  { id: 'sofa', room: 'living', label: '3-seat sofa', labelAr: 'كنبة 3 مقاعد', rect: [9.0, 4.85, 9.92, 7.15], height: 0.88, solid: true },
-  { id: 'armchair-n', room: 'living', label: 'Armchair', labelAr: 'فوتيه', rect: [10.39, 4.31, 11.21, 5.13], height: 0.86, solid: true },
-  { id: 'armchair-s', room: 'living', label: 'Armchair', labelAr: 'فوتيه', rect: [10.39, 6.87, 11.21, 7.69], height: 0.86, solid: true },
-  { id: 'coffee-table', room: 'living', label: 'Coffee table', labelAr: 'ترابيزة وسط', rect: [10.25, 5.6, 11.35, 6.4], height: 0.42, solid: true },
+  { id: 'sofa', room: 'living', label: '3-seat sofa', labelAr: 'كنبة 3 مقاعد', rect: [9.0, 4.85, 9.92, 7.15], height: 0.88, solid: true, form: 'sofa' },
+  { id: 'armchair-n', room: 'living', label: 'Armchair', labelAr: 'فوتيه', rect: [10.39, 4.31, 11.21, 5.13], height: 0.86, solid: true, form: 'sofa' },
+  { id: 'armchair-s', room: 'living', label: 'Armchair', labelAr: 'فوتيه', rect: [10.39, 6.87, 11.21, 7.69], height: 0.86, solid: true, form: 'sofa' },
+  { id: 'coffee-table', room: 'living', label: 'Coffee table', labelAr: 'ترابيزة وسط', rect: [10.25, 5.6, 11.35, 6.4], height: 0.42, solid: true, form: 'coffee' },
   { id: 'side-table-n', room: 'living', label: 'Side table', labelAr: 'ترابيزة جانبية', rect: [9.05, 4.4, 9.45, 4.8], height: 0.55, solid: false },
   { id: 'side-table-s', room: 'living', label: 'Side table', labelAr: 'ترابيزة جانبية', rect: [9.05, 7.2, 9.45, 7.6], height: 0.55, solid: false },
   { id: 'tv-console', room: 'living', label: 'TV wall + console', labelAr: 'وحدة التلفزيون', rect: [12.5, 4.9, 12.9, 7.1], height: 0.6, solid: true },
   { id: 'dining-table', room: 'living', label: 'Dining table (6 seats)', labelAr: 'سفرة 6 كراسي', rect: [9.75, 2.1, 11.45, 2.95], height: 0.76, solid: true },
+  { id: 'dining-chair', room: 'living', label: 'Dining chair (×6)', labelAr: 'كرسي سفرة (×6)', rect: [9.82, 1.64, 10.28, 2.14], height: 0.92, solid: false, form: 'diningChairs' },
   { id: 'buffet', room: 'living', label: 'Buffet + mirror', labelAr: 'بوفيه ومرآة', rect: [8.95, 1.8, 9.35, 3.2], height: 0.85, solid: true },
   { id: 'entry-console', room: 'living', label: 'Entrance console', labelAr: 'كونسول المدخل', rect: [12.6, 2.6, 12.95, 3.6], height: 0.85, solid: true },
 
   // ---- Room 1 · TV lounge (3.50 × 4.60) ---------------------------------
-  { id: 'r1-sofa-long', room: 'room1', label: 'Corner sofa · long side', labelAr: 'ركنة · الجزء الطويل', rect: [5.35, 5.85, 6.3, 9.05], height: 0.88, solid: true },
-  { id: 'r1-sofa-return', room: 'room1', label: 'Corner sofa · return', labelAr: 'ركنة · الجزء القصير', rect: [6.3, 8.1, 7.75, 9.05], height: 0.88, solid: true },
-  { id: 'r1-coffee', room: 'room1', label: 'Coffee table', labelAr: 'ترابيزة وسط', rect: [6.7, 6.9, 7.5, 7.7], height: 0.4, solid: true },
+  { id: 'r1-sofa-long', room: 'room1', label: 'Corner sofa · long side', labelAr: 'ركنة · الجزء الطويل', rect: [5.35, 5.85, 6.3, 9.05], height: 0.88, solid: true, form: 'sofa' },
+  { id: 'r1-sofa-return', room: 'room1', label: 'Corner sofa · return', labelAr: 'ركنة · الجزء القصير', rect: [6.3, 8.1, 7.75, 9.05], height: 0.88, solid: true, form: 'sofa' },
+  { id: 'r1-coffee', room: 'room1', label: 'Coffee table', labelAr: 'ترابيزة وسط', rect: [6.7, 6.9, 7.5, 7.7], height: 0.4, solid: true, form: 'coffee' },
   { id: 'r1-tv', room: 'room1', label: '64" TV + console', labelAr: 'تلفزيون 64 بوصة ووحدة', rect: [8.45, 6.4, 8.85, 8.2], height: 0.55, solid: true },
   { id: 'r1-bookcase', room: 'room1', label: 'Low bookcase', labelAr: 'مكتبة منخفضة', rect: [6.6, 4.45, 8.6, 4.85], height: 1.13, solid: true },
 
   // ---- Bedroom 2 (3.50 × 3.75) ------------------------------------------
-  { id: 'b2-bed', room: 'room2', label: 'Queen bed', labelAr: 'سرير 160', rect: [1.75, 5.8, 3.9, 7.4], height: 0.58, solid: true },
-  { id: 'b2-night-n', room: 'room2', label: 'Nightstand', labelAr: 'كومودينو', rect: [1.75, 5.3, 2.2, 5.75], height: 0.5, solid: true },
-  { id: 'b2-night-s', room: 'room2', label: 'Nightstand', labelAr: 'كومودينو', rect: [1.75, 7.45, 2.2, 7.9], height: 0.5, solid: true },
+  { id: 'b2-bed', room: 'room2', label: 'Queen bed', labelAr: 'سرير 160', rect: [1.75, 5.8, 3.9, 7.4], height: 0.58, solid: true, form: 'bed' },
+  { id: 'b2-night-n', room: 'room2', label: 'Nightstand', labelAr: 'كومودينو', rect: [1.75, 5.3, 2.2, 5.75], height: 0.5, solid: true, form: 'nightstand' },
+  { id: 'b2-night-s', room: 'room2', label: 'Nightstand', labelAr: 'كومودينو', rect: [1.75, 7.45, 2.2, 7.9], height: 0.5, solid: true, form: 'nightstand' },
   { id: 'b2-wardrobe', room: 'room2', label: 'Wardrobe', labelAr: 'دولاب', rect: [1.75, 4.45, 4.0, 5.05], height: 2.7, solid: true },
   { id: 'b2-desk', room: 'room2', label: 'Study desk', labelAr: 'مكتب مذاكرة', rect: [4.65, 6.0, 5.25, 7.4], height: 0.76, solid: true },
 
   // ---- Bedroom 3 · master suite (3.90 × 2.75) --------------------------
-  { id: 'm-bed', room: 'room3', label: 'Queen bed + headboard', labelAr: 'سرير 160 مع الظهر', rect: [0.1, 2.18, 2.2, 3.78], height: 0.6, solid: true },
-  { id: 'm-night-n', room: 'room3', label: 'Nightstand', labelAr: 'كومودينو', rect: [0.1, 1.66, 0.5, 2.08], height: 0.52, solid: true },
-  { id: 'm-night-s', room: 'room3', label: 'Nightstand', labelAr: 'كومودينو', rect: [0.1, 3.85, 0.5, 4.27], height: 0.52, solid: true },
+  { id: 'm-bed', room: 'room3', label: 'Queen bed + headboard', labelAr: 'سرير 160 مع الظهر', rect: [0.1, 2.18, 2.2, 3.78], height: 0.6, solid: true, form: 'bed' },
+  { id: 'm-night-n', room: 'room3', label: 'Nightstand', labelAr: 'كومودينو', rect: [0.1, 1.66, 0.5, 2.08], height: 0.52, solid: true, form: 'nightstand' },
+  { id: 'm-night-s', room: 'room3', label: 'Nightstand', labelAr: 'كومودينو', rect: [0.1, 3.85, 0.5, 4.27], height: 0.52, solid: true, form: 'nightstand' },
   { id: 'm-bench', room: 'room3', label: 'Bed bench', labelAr: 'بنش السرير', rect: [2.24, 2.45, 2.62, 3.5], height: 0.45, solid: true },
   { id: 'm-tv', room: 'room3', label: '55" TV + console', labelAr: 'تلفزيون 55 بوصة ووحدة', rect: [3.64, 2.18, 3.95, 3.3], height: 0.52, solid: true },
 

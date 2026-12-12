@@ -1,5 +1,9 @@
 import { ROOMS, toWorldRect, toWorldX } from '../../data/plan';
 import { FURNITURE } from '../../data/furnitureLayout';
+import { formHeight } from '../../data/furnitureForms';
+import { DETAIL_DIMS } from '../../data/detailDims';
+import type { DetailDim } from '../../data/detailDims';
+import { useStore } from '../../store/useStore';
 import type { Rect } from '../../data/types';
 import { M } from '../../lib/materials';
 import { B } from '../furniture/primitives';
@@ -86,6 +90,7 @@ const cm = (m: number): number => Math.round(m * 100);
  * with the piece's Arabic name underneath.
  */
 export function FurnitureDims(): JSX.Element {
+  const style = useStore((s) => s.style);
   return (
     <group name="furniture-dims">
       {FURNITURE.map((f) => {
@@ -93,7 +98,7 @@ export function FurnitureDims(): JSX.Element {
         const a = cm(x2 - x1);
         const b = cm(z2 - z1);
         const [long, short] = a >= b ? [a, b] : [b, a];
-        const h = cm(f.height);
+        const h = cm(f.form ? formHeight(f.form, style) : f.height);
         const title = h >= 10 ? `${long} × ${short} × ${h} cm` : `${long} × ${short} cm`;
         const edges: Rect[] = [
           [x1, z1 - OUTLINE, x2, z1 + OUTLINE],
@@ -107,12 +112,90 @@ export function FurnitureDims(): JSX.Element {
               <B key={i} r={toWorldRect(e)} y={[0.015, 0.03]} m={M.furnitureDim} cast={false} />
             ))}
             <TextLabel
-              position={[toWorldX((x1 + x2) / 2), Math.min(f.height, 2.2) + 0.28, (z1 + z2) / 2]}
+              key={`${f.id}-${h}`}
+              position={[toWorldX((x1 + x2) / 2), Math.min(h / 100, 2.2) + 0.28, (z1 + z2) / 2]}
               title={title}
               subtitle={f.labelAr}
               width={0.62}
               accent="#38bdf8"
               hideWithin={0.55}
+            />
+          </group>
+        );
+      })}
+    </group>
+  );
+}
+
+const LINE_W = 0.006; // half-width of an outline bar on a front
+
+/** Outline bars + label position for one detail entry, in plan coordinates. */
+function detailGeometry(d: DetailDim): { bars: { r: Rect; y: readonly [number, number] }[]; label: readonly [number, number, number] } {
+  const cols = d.cols ?? 1;
+  const rows = d.rows ?? 1;
+  const [u0, u1] = d.u;
+  const [y0, y1] = d.y;
+  const bars: { r: Rect; y: readonly [number, number] }[] = [];
+
+  if (d.face === 'top') {
+    const [v0, v1] = d.v ?? [0, 0];
+    const y: readonly [number, number] = [y0 + 0.002, y0 + 0.012];
+    bars.push(
+      { r: [u0, v0 - LINE_W, u1, v0 + LINE_W], y },
+      { r: [u0, v1 - LINE_W, u1, v1 + LINE_W], y },
+      { r: [u0 - LINE_W, v0, u0 + LINE_W, v1], y },
+      { r: [u1 - LINE_W, v0, u1 + LINE_W, v1], y },
+    );
+    return { bars, label: [(u0 + u1) / 2, y0 + 0.24, (v0 + v1) / 2] };
+  }
+
+  // Front in a vertical plane: thin bars just in front of the surface.
+  const c0 = d.at + d.out * 0.002;
+  const c1 = d.at + d.out * 0.01;
+  const plane = (a: number, b: number): Rect =>
+    d.face === 'z' ? [a, Math.min(c0, c1), b, Math.max(c0, c1)] : [Math.min(c0, c1), a, Math.max(c0, c1), b];
+  const du = (u1 - u0) / cols;
+  const dy = (y1 - y0) / rows;
+  for (let i = 0; i <= cols; i++) bars.push({ r: plane(u0 + i * du - LINE_W, u0 + i * du + LINE_W), y: [y0, y1] });
+  for (let j = 0; j <= rows; j++) bars.push({ r: plane(u0, u1), y: [y0 + j * dy - LINE_W, y0 + j * dy + LINE_W] });
+
+  const mid = (u0 + u1) / 2;
+  const off = d.at + d.out * 0.14;
+  const ly = Math.max(0.3, (y0 + y1) / 2);
+  return { bars, label: d.face === 'z' ? [mid, ly, off] : [off, ly, mid] };
+}
+
+/** Size text for one detail entry, in cm. */
+function detailTitle(d: DetailDim): string {
+  if (d.kind === 'top') return `${cm(d.u[1] - d.u[0])} × ${cm((d.v ?? [0, 0])[1] - (d.v ?? [0, 0])[0])} cm`;
+  if (d.dims) return `${cm(d.dims[0])} × ${cm(d.dims[1])} × ${cm(d.dims[2])} cm`;
+  const w = cm((d.u[1] - d.u[0]) / (d.cols ?? 1));
+  const h = cm((d.y[1] - d.y[0]) / (d.rows ?? 1));
+  return `${w} × ${h} cm`;
+}
+
+/**
+ * Appliance & kitchen-front overlay (toggle: "Appliances & kitchen fronts"):
+ * outlines every appliance, screen and cabinet door / drawer front and labels
+ * its size in cm (data in data/detailDims.ts).
+ */
+export function DetailDims(): JSX.Element {
+  return (
+    <group name="detail-dims">
+      {DETAIL_DIMS.map((d) => {
+        const { bars, label } = detailGeometry(d);
+        return (
+          <group key={d.id}>
+            {bars.map((b, i) => (
+              <B key={i} r={toWorldRect(b.r)} y={b.y} m={M.detailDim} cast={false} />
+            ))}
+            <TextLabel
+              position={[toWorldX(label[0]), label[1], label[2]]}
+              title={detailTitle(d)}
+              subtitle={d.labelAr}
+              width={0.5}
+              accent="#fb923c"
+              hideWithin={0.45}
             />
           </group>
         );

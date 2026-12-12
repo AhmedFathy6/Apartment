@@ -45,8 +45,8 @@ function NorthRun(): JSX.Element {
       <B r={[5.95, 1.35, 8.85, 1.96]} y={[0.86, 0.9]} m={M.marble} />
 
       {/* Drawer stack (3 drawers) */}
-      {[0.12, 0.38, 0.62].map((y) => (
-        <B key={y} r={[DRAWERS[0] + 0.02, 1.93, DRAWERS[1] - 0.01, 1.935]} y={[y + 0.22, y + 0.226]} m={M.lacquerDark} cast={false} />
+      {[0.36, 0.6].map((y) => (
+        <B key={y} r={[DRAWERS[0] + 0.02, 1.93, DRAWERS[1] - 0.01, 1.935]} y={[y - 0.003, y + 0.003]} m={M.lacquerDark} cast={false} />
       ))}
       <B r={[DRAWERS[1] - 0.003, 1.93, DRAWERS[1] + 0.003, 1.935]} y={[0.12, 0.85]} m={M.lacquerDark} cast={false} />
 
@@ -71,7 +71,7 @@ function NorthRun(): JSX.Element {
       <B r={[OVEN[0], 1.93, OVEN[1], 1.945]} y={[0.12, 0.2]} m={M.lacquerGreige} />
 
       {/* Built-in gas hob, 4 burners, black glass */}
-      <B r={[OVEN[0] + 0.02, 1.45, OVEN[1] - 0.02, 1.87]} y={[0.9, 0.906]} m={M.blackGlass} cast={false} />
+      <B r={[OVEN[0] + 0.01, 1.41, OVEN[1] - 0.01, 1.91]} y={[0.9, 0.906]} m={M.blackGlass} cast={false} />
       {([
         [OVEN[0] + 0.15, 1.56],
         [OVEN[1] - 0.15, 1.56],
@@ -89,7 +89,7 @@ function NorthRun(): JSX.Element {
       <B r={[OVEN[0] + 0.16, 1.35, OVEN[1] - 0.16, 1.6]} y={[1.8, 3.0]} m={M.steel} />
 
       {/* Wall cabinets around the window and the hood */}
-      <B r={[5.95, 1.35, 6.6, 1.7]} y={[1.5, 2.4]} m={M.lacquer} />
+      <B r={[5.95, 1.35, 6.59, 1.7]} y={[1.5, 2.4]} m={M.lacquer} />
       <B r={[7.4, 1.35, OVEN[0], 1.7]} y={[1.5, 2.4]} m={M.lacquer} />
       <B r={[OVEN[1], 1.35, 8.85, 1.7]} y={[1.5, 2.4]} m={M.lacquer} />
       {[6.27, 7.67].map((x) => (
@@ -120,9 +120,10 @@ function EastRun(): JSX.Element {
       <B r={[8.28, 1.96, 8.85, 2.65]} y={[0.1, 0.86]} m={M.lacquerGreige} />
       <B r={[8.32, 1.96, 8.85, 2.65]} y={[0, 0.1]} m={M.lacquerDark} />
       <B r={[8.25, 1.96, 8.85, 2.65]} y={[0.86, 0.9]} m={M.marble} />
-      <B r={[8.276, 2.3, 8.28, 2.304]} y={[0.12, 0.85]} m={M.lacquerDark} cast={false} />
+      <B r={[8.276, 2.303, 8.28, 2.307]} y={[0.12, 0.85]} m={M.lacquerDark} cast={false} />
       <B r={[8.838, 1.96, 8.85, 2.65]} y={[0.9, 1.5]} m={M.marble} cast={false} />
       <B r={[8.5, 1.7, 8.85, 2.65]} y={[1.5, 2.4]} m={M.lacquer} />
+      <B r={[8.496, 2.173, 8.5, 2.177]} y={[1.52, 2.38]} m={M.lacquerDark} cast={false} />
       <B r={[8.5, 1.96, 8.83, 2.62]} y={[1.492, 1.5]} m={M.led} cast={false} />
       {/* Kettle + canisters */}
       <C at={[8.6, 2.15]} y={[0.9, 1.1]} rad={0.07} m={M.steel} />
@@ -133,9 +134,9 @@ function EastRun(): JSX.Element {
       <B r={[8.25, 2.65, 8.85, 3.25]} y={[0.1, 2.4]} m={M.lacquerGreige} />
       <B r={[8.3, 2.68, 8.85, 3.22]} y={[0, 0.1]} m={M.lacquerDark} />
       {/* Microwave: black glass door + steel frame, at 1.25–1.65 m */}
-      <B r={[8.245, 2.68, 8.25, 3.22]} y={[1.22, 1.68]} m={M.steel} />
-      <B r={[8.24, 2.7, 8.245, 3.08]} y={[1.25, 1.65]} m={M.blackGlass} cast={false} />
-      <B r={[8.24, 3.1, 8.245, 3.2]} y={[1.3, 1.6]} m={M.blackMetal} cast={false} />
+      <B r={[8.245, 2.67, 8.25, 3.23]} y={[1.23, 1.69]} m={M.steel} />
+      <B r={[8.24, 2.69, 8.245, 3.08]} y={[1.25, 1.67]} m={M.blackGlass} cast={false} />
+      <B r={[8.24, 3.1, 8.245, 3.21]} y={[1.3, 1.62]} m={M.blackMetal} cast={false} />
       {/* Cabinet doors above and below, with brass pulls */}
       <B r={[8.246, 2.66, 8.25, 3.24]} y={[1.19, 1.195]} m={M.lacquerDark} cast={false} />
       <B r={[8.246, 2.66, 8.25, 3.24]} y={[1.705, 1.71]} m={M.lacquerDark} cast={false} />
@@ -164,7 +165,7 @@ function FridgeAndFreezer(): JSX.Element {
 
       {/* Storage cabinet above both appliances */}
       <B r={[5.95, 1.97, 6.55, 3.24]} y={[1.95, 2.4]} m={M.lacquer} />
-      <B r={[6.55, 2.6, 6.552, 2.604]} y={[1.96, 2.39]} m={M.lacquerDark} cast={false} />
+      <B r={[6.55, 2.603, 6.552, 2.607]} y={[1.96, 2.39]} m={M.lacquerDark} cast={false} />
     </group>
   );
 }

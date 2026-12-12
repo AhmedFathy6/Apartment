@@ -53,6 +53,8 @@ interface AppState {
   showMeasurements: boolean;
   /** Furniture footprints + width × depth × height labels in cm. */
   showFurnitureDims: boolean;
+  /** Appliance, screen and kitchen door / drawer sizes in cm. */
+  showDetailDims: boolean;
   /** Furniture design style (materials palette). */
   style: StyleId;
   /** Interior door leaves disappear when the player is near them. */
@@ -74,6 +76,7 @@ interface AppState {
   toggleLabels: () => void;
   toggleMeasurements: () => void;
   toggleFurnitureDims: () => void;
+  toggleDetailDims: () => void;
   setStyle: (style: StyleId) => void;
   cycleStyle: () => void;
   toggleAutoHideDoors: () => void;
@@ -96,6 +99,7 @@ export const useStore = create<AppState>((set) => ({
   showLabels: true,
   showMeasurements: false,
   showFurnitureDims: false,
+  showDetailDims: false,
   style: savedStyle(),
   autoHideDoors: true,
   ambientOcclusion: false,
@@ -110,6 +114,7 @@ export const useStore = create<AppState>((set) => ({
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
   toggleMeasurements: () => set((s) => ({ showMeasurements: !s.showMeasurements })),
   toggleFurnitureDims: () => set((s) => ({ showFurnitureDims: !s.showFurnitureDims })),
+  toggleDetailDims: () => set((s) => ({ showDetailDims: !s.showDetailDims })),
   setStyle: (style) => {
     try {
       window.localStorage.setItem(STYLE_KEY, style);

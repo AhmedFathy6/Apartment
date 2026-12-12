@@ -1,5 +1,6 @@
 import { M } from '../../lib/materials';
-import { B, Blob, C, Chair, Cone, Curtain, Placed, Plant, Ring, SideTable, TableLamp } from './primitives';
+import { B, Blob, C, Cone, Curtain, Plant, Ring, SideTable, TableLamp } from './primitives';
+import { CoffeeTable, DiningChair, DiningTable, Sofa } from './StyledPieces';
 
 /**
  * LIVING ROOM — clear 4.00 × 6.35 m, x 8.95…12.95, z 1.60…7.95
@@ -22,73 +23,27 @@ export function LivingRoom(): JSX.Element {
   );
 }
 
-interface ArmchairProps {
-  at: readonly [number, number];
-  /** 0 → faces south, π → faces north (see <Placed/>). */
-  ry: number;
-}
-
-/** Upholstered armchair ("فوتيه"), 0.82 × 0.82 m, walnut legs. */
-function Armchair({ at, ry }: ArmchairProps): JSX.Element {
-  return (
-    <Placed at={at} ry={ry}>
-      <B r={[-0.41, -0.41, 0.41, 0.41]} y={[0.12, 0.38]} m={M.fabric} />
-      <B r={[-0.41, -0.41, 0.41, -0.25]} y={[0.38, 0.86]} m={M.fabric} />
-      <B r={[-0.41, -0.25, -0.29, 0.41]} y={[0.38, 0.6]} m={M.fabric} />
-      <B r={[0.29, -0.25, 0.41, 0.41]} y={[0.38, 0.6]} m={M.fabric} />
-      <B r={[-0.29, -0.25, 0.29, 0.39]} y={[0.38, 0.5]} m={M.fabric} />
-      <B r={[-0.18, -0.25, 0.18, -0.13]} y={[0.5, 0.78]} m={M.fabricTerracotta} />
-      {([
-        [-0.37, -0.37],
-        [0.33, -0.37],
-        [-0.37, 0.33],
-        [0.33, 0.33],
-      ] as const).map(([x, z]) => (
-        <B key={`${x}${z}`} r={[x, z, x + 0.04, z + 0.04]} y={[0, 0.12]} m={M.walnut} />
-      ))}
-    </Placed>
-  );
-}
-
 /**
  * Classic Egyptian sitting set ("انتريه") instead of a corner sofa:
  * a 3-seat sofa on the west wall facing the TV, two armchairs facing each
  * other across a rectangular coffee table, side tables at the sofa ends.
  */
 function Lounge(): JSX.Element {
-  const seats = [4.93, 5.69, 6.45];
   return (
     <group>
       {/* Rug */}
       <B r={[9.6, 4.6, 12.0, 7.4]} y={[0, 0.012]} m={M.rug} cast={false} />
 
-      {/* --- 3-seat sofa 2.30 × 0.92 m (x 9.00–9.92, z 4.85–7.15) --------- */}
-      <B r={[9.02, 4.95, 9.88, 7.05]} y={[0, 0.08]} m={M.lacquerDark} />
-      <B r={[9.0, 4.85, 9.92, 7.15]} y={[0.08, 0.4]} m={M.fabric} />
-      <B r={[9.0, 4.85, 9.2, 7.15]} y={[0.4, 0.88]} m={M.fabric} />
-      <B r={[9.0, 4.85, 9.92, 5.0]} y={[0.4, 0.64]} m={M.fabric} />
-      <B r={[9.0, 7.0, 9.92, 7.15]} y={[0.4, 0.64]} m={M.fabric} />
-      {seats.map((z) => (
-        <group key={z}>
-          <B r={[9.2, z + 0.08, 9.9, z + 0.74]} y={[0.4, 0.54]} m={M.fabric} />
-          <B r={[9.2, z + 0.1, 9.38, z + 0.72]} y={[0.54, 0.86]} m={M.fabric} />
-        </group>
-      ))}
-      <B r={[9.38, 5.1, 9.5, 5.48]} y={[0.54, 0.84]} m={M.fabricTerracotta} />
-      <B r={[9.38, 6.52, 9.5, 6.9]} y={[0.54, 0.84]} m={M.fabricSage} />
-      <B r={[9.38, 5.82, 9.5, 6.18]} y={[0.54, 0.8]} m={M.fabricMustard} />
+      {/* --- 3-seat sofa 2.30 × 0.92 m on the west wall, facing the TV ---- */}
+      {/*     (shape follows the design style — see StyledPieces.tsx)       */}
+      <Sofa at={[9.46, 6.0]} ry={Math.PI / 2} len={2.3} depth={0.92} seats={3} pillows={[M.fabricTerracotta, M.fabricSage]} />
 
       {/* --- Two armchairs facing each other ------------------------------ */}
-      <Armchair at={[10.8, 4.72]} ry={0} />
-      <Armchair at={[10.8, 7.28]} ry={Math.PI} />
+      <Sofa at={[10.8, 4.72]} ry={0} len={0.82} depth={0.82} seats={1} />
+      <Sofa at={[10.8, 7.28]} ry={Math.PI} len={0.82} depth={0.82} seats={1} />
 
-      {/* --- Coffee table 1.10 × 0.80 m: marble top, walnut base ----------- */}
-      <B r={[10.25, 5.6, 11.35, 6.4]} y={[0.38, 0.42]} m={M.marble} />
-      <B r={[10.35, 5.7, 11.25, 6.3]} y={[0.05, 0.38]} m={M.walnut} />
-      <B r={[10.32, 5.67, 11.28, 6.33]} y={[0, 0.05]} m={M.brass} />
-      <B r={[10.5, 5.8, 10.78, 6.02]} y={[0.42, 0.46]} m={M.fabricDark} cast={false} />
-      <C at={[11.0, 6.1]} y={[0.42, 0.435]} rad={0.13} m={M.brass} />
-      <Cone at={[11.0, 6.1]} y={[0.435, 0.62]} radBottom={0.05} radTop={0.03} m={M.pot} />
+      {/* --- Coffee table 1.10 × 0.80 m ----------------------------------- */}
+      <CoffeeTable r={[10.25, 5.6, 11.35, 6.4]} />
 
       {/* --- Side tables + lamps at both sofa ends ------------------------- */}
       <SideTable at={[9.25, 4.6]} rad={0.2} h={0.55} />
@@ -148,17 +103,13 @@ function Dining(): JSX.Element {
   const seats = [10.05, 10.6, 11.15];
   return (
     <group>
-      {/* Table 1.70 × 0.85 m: walnut top on two blade pedestals */}
-      <B r={[9.75, 2.1, 11.45, 2.95]} y={[0.72, 0.76]} m={M.walnut} />
-      <B r={[10.05, 2.3, 10.13, 2.75]} y={[0.03, 0.72]} m={M.blackMetal} />
-      <B r={[11.07, 2.3, 11.15, 2.75]} y={[0.03, 0.72]} m={M.blackMetal} />
-      <B r={[9.95, 2.2, 10.23, 2.85]} y={[0, 0.03]} m={M.brass} />
-      <B r={[10.97, 2.2, 11.25, 2.85]} y={[0, 0.03]} m={M.brass} />
+      {/* Table 1.70 × 0.85 m + 6 chairs (shape follows the design style) */}
+      <DiningTable r={[9.75, 2.1, 11.45, 2.95]} />
       <C at={[10.6, 2.52]} y={[0.76, 0.82]} rad={0.16} m={M.brass} />
       {seats.map((x) => (
         <group key={x}>
-          <Chair at={[x, 1.9]} ry={0} />
-          <Chair at={[x, 3.15]} ry={Math.PI} />
+          <DiningChair at={[x, 1.9]} ry={0} />
+          <DiningChair at={[x, 3.15]} ry={Math.PI} />
         </group>
       ))}
 

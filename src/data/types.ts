@@ -93,7 +93,10 @@ export interface FurnitureItem {
   /** Arabic name, shown in the furniture-size overlay. */
   labelAr: string;
   rect: Rect;
+  /** Default height; pieces with a `form` take their height from the design style instead. */
   height: number;
+  /** Style-dependent piece (see data/furnitureForms.ts). */
+  form?: 'sofa' | 'coffee' | 'bed' | 'nightstand' | 'diningChairs';
   /** Solid items get a physics collider; small/low pieces stay walk-through. */
   solid: boolean;
 }

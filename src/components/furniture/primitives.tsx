@@ -358,3 +358,27 @@ export function Books({ r, y, count }: { r: R4; y: number; count: number }): JSX
     </>
   );
 }
+
+interface CylZProps {
+  /** Centre [x, y, z] (local or plan coordinates). */
+  at: V3;
+  rad: number;
+  /** Length along the Z axis. */
+  len: number;
+  m: Material;
+}
+
+/** Horizontal cylinder lying along the Z axis (rolled sofa arms, rails). */
+export function CylZ({ at, rad, len, m }: CylZProps): JSX.Element {
+  return (
+    <mesh
+      geometry={UNIT_CYLINDER}
+      material={m}
+      position={[at[0], at[1], at[2]]}
+      rotation={[Math.PI / 2, 0, 0]}
+      scale={[rad, len, rad]}
+      castShadow
+      receiveShadow
+    />
+  );
+}
