@@ -1,5 +1,6 @@
 import { M } from '../../lib/materials';
-import { B, Blob, C, Cone, Curtain, Plant, Ring, SideTable, TableLamp } from './primitives';
+import { B, Blob, C, Cone, Plant, Ring, SideTable, TableLamp } from './primitives';
+import { useStore } from '../../store/useStore';
 import { CoffeeTable, DiningChair, DiningTable, Sofa } from './StyledPieces';
 
 /**
@@ -29,6 +30,7 @@ export function LivingRoom(): JSX.Element {
  * other across a rectangular coffee table, side tables at the sofa ends.
  */
 function Lounge(): JSX.Element {
+  const real = useStore((st) => st.realFurniture);
   return (
     <group>
       {/* Rug */}
@@ -36,11 +38,16 @@ function Lounge(): JSX.Element {
 
       {/* --- 3-seat sofa 2.30 × 0.92 m on the west wall, facing the TV ---- */}
       {/*     (shape follows the design style — see StyledPieces.tsx)       */}
-      <Sofa at={[9.46, 6.0]} ry={Math.PI / 2} len={2.3} depth={0.92} seats={3} pillows={[M.fabricTerracotta, M.fabricSage]} />
+      {/*     (replaced by real 3D models when "Real 3D furniture" is on)  */}
+      {!real && (
+        <>
+          <Sofa at={[9.46, 6.0]} ry={Math.PI / 2} len={2.3} depth={0.92} seats={3} pillows={[M.fabricTerracotta, M.fabricSage]} />
 
-      {/* --- Two armchairs facing each other ------------------------------ */}
-      <Sofa at={[10.8, 4.72]} ry={0} len={0.82} depth={0.82} seats={1} />
-      <Sofa at={[10.8, 7.28]} ry={Math.PI} len={0.82} depth={0.82} seats={1} />
+          {/* --- Two armchairs facing each other -------------------------- */}
+          <Sofa at={[10.8, 4.72]} ry={0} len={0.82} depth={0.82} seats={1} />
+          <Sofa at={[10.8, 7.28]} ry={Math.PI} len={0.82} depth={0.82} seats={1} />
+        </>
+      )}
 
       {/* --- Coffee table 1.10 × 0.80 m ----------------------------------- */}
       <CoffeeTable r={[10.25, 5.6, 11.35, 6.4]} />
@@ -63,16 +70,15 @@ function Lounge(): JSX.Element {
       <B r={[8.952, 6.15, 8.965, 6.95]} y={[1.25, 2.15]} m={M.brass} />
       <B r={[8.965, 6.18, 8.972, 6.92]} y={[1.28, 2.12]} m={M.fabricTerracotta} cast={false} />
 
-      {/* --- Curtains framing the balcony slider + corner plant ------------- */}
-      <Curtain r={[9.0, 7.86, 9.42, 7.93]} h={2.83} />
-      <Curtain r={[12.48, 7.86, 12.92, 7.93]} h={2.83} />
-      <Plant at={[12.66, 7.66]} h={1.7} potRad={0.18} pot={M.potDark} />
+      {/* --- Corner plant (curtains: see Curtains.tsx) -------------------- */}
+      {!real && <Plant at={[12.66, 7.66]} h={1.7} potRad={0.18} pot={M.potDark} />}
     </group>
   );
 }
 
 /** Feature wall on the solid east wall: marble slab, fluted oak wings, 65" TV, floating console. */
 function TvWall(): JSX.Element {
+  const real = useStore((st) => st.realFurniture);
   const slats: number[] = [];
   for (let z = 4.3; z < 4.6 - 0.001; z += 0.06) slats.push(z);
   for (let z = 7.4; z < 7.7 - 0.001; z += 0.06) slats.push(z);
@@ -93,7 +99,7 @@ function TvWall(): JSX.Element {
       <Cone at={[12.7, 5.08]} y={[0.6, 0.92]} radBottom={0.06} radTop={0.09} m={M.pot} />
       <B r={[12.6, 6.82, 12.82, 7.0]} y={[0.6, 0.66]} m={M.fabricDark} cast={false} />
       <Blob at={[12.7, 0.72, 6.91]} rad={0.06} m={M.brass} />
-      <Plant at={[12.62, 4.1]} h={1.15} potRad={0.15} />
+      {!real && <Plant at={[12.62, 4.1]} h={1.15} potRad={0.15} />}
     </group>
   );
 }

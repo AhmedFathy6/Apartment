@@ -2,6 +2,7 @@ import { M } from '../../lib/materials';
 import { Balconies } from './Balconies';
 import { Bathroom1, Bathroom2 } from './Bathrooms';
 import { Bedroom2, DressingRoom, MasterSuite, TvLounge } from './Bedrooms';
+import { Curtains } from './Curtains';
 import { Kitchen } from './Kitchen';
 import { LivingRoom } from './LivingRoom';
 import { B, SoftEdges } from './primitives';
@@ -26,6 +27,7 @@ export function Furniture(): JSX.Element {
         <Bathroom2 />
         <Balconies />
         <Corridor />
+        <Curtains />
       </group>
     </SoftEdges.Provider>
   );

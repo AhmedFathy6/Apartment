@@ -47,7 +47,7 @@ const SOFT_MATERIALS = new Set<Material>([
   M.leather,
 ]);
 /** Surfaces that must stay perfectly flat (glass, mirrors, screens, light strips). */
-const SHARP_MATERIALS = new Set<Material>([M.glass, M.mirror, M.screen, M.blackGlass, M.led, M.downlight, M.rug, M.rugDark]);
+const SHARP_MATERIALS = new Set<Material>([M.glass, M.mirror, M.screen, M.blackGlass, M.led, M.downlight, M.rug, M.rugDark, M.sheer]);
 
 const roundedCache = new Map<string, BufferGeometry>();
 function roundedBox(w: number, h: number, d: number, radius: number, segments: number): BufferGeometry {

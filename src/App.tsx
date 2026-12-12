@@ -46,6 +46,9 @@ export default function App(): JSX.Element {
           if (s.seatedId) s.stand();
           else if (s.nearSeatId) s.sit(s.nearSeatId);
           break;
+        case 'KeyJ':
+          s.toggleRealFurniture();
+          break;
         case 'KeyT':
           s.cycleStyle();
           break;

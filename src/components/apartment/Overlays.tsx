@@ -1,6 +1,7 @@
 import { ROOMS, toWorldRect, toWorldX } from '../../data/plan';
 import { FURNITURE } from '../../data/furnitureLayout';
 import { formHeight } from '../../data/furnitureForms';
+import { ARMCHAIR_SIZE, LIVING_SOFA, STYLE_MODELS, fittedHeight } from '../../data/realModels';
 import { DETAIL_DIMS } from '../../data/detailDims';
 import type { DetailDim } from '../../data/detailDims';
 import { useStore } from '../../store/useStore';
@@ -91,6 +92,15 @@ const cm = (m: number): number => Math.round(m * 100);
  */
 export function FurnitureDims(): JSX.Element {
   const style = useStore((s) => s.style);
+  const real = useStore((s) => s.realFurniture);
+  /** Height of pieces that are real models in the current style. */
+  const realHeight = (id: string): number | null => {
+    if (!real) return null;
+    const m = STYLE_MODELS[style];
+    if (id === 'sofa') return fittedHeight(m.sofa, LIVING_SOFA.len, LIVING_SOFA.depth, 'stretch');
+    if (id === 'armchair-n' || id === 'armchair-s') return fittedHeight(m.armchair, ARMCHAIR_SIZE, ARMCHAIR_SIZE, 'uniform');
+    return null;
+  };
   return (
     <group name="furniture-dims">
       {FURNITURE.map((f) => {
@@ -98,7 +108,7 @@ export function FurnitureDims(): JSX.Element {
         const a = cm(x2 - x1);
         const b = cm(z2 - z1);
         const [long, short] = a >= b ? [a, b] : [b, a];
-        const h = cm(f.form ? formHeight(f.form, style) : f.height);
+        const h = cm(realHeight(f.id) ?? (f.form ? formHeight(f.form, style) : f.height));
         const title = h >= 10 ? `${long} × ${short} × ${h} cm` : `${long} × ${short} cm`;
         const edges: Rect[] = [
           [x1, z1 - OUTLINE, x2, z1 + OUTLINE],

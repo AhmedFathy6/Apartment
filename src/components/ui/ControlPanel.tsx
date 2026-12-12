@@ -161,6 +161,7 @@ export function ControlPanel(): JSX.Element {
 
           <div>
             <ToggleRow label="Furniture" hint="F" checked={s.showFurniture} onChange={s.toggleFurniture} />
+            <ToggleRow label="Real 3D furniture" hint="J" checked={s.realFurniture} onChange={s.toggleRealFurniture} />
             <ToggleRow label="Room labels" hint="L" checked={s.showLabels} onChange={s.toggleLabels} />
             <ToggleRow label="Room measurements" hint="M" checked={s.showMeasurements} onChange={s.toggleMeasurements} />
             <ToggleRow label="Furniture sizes (cm)" hint="C" checked={s.showFurnitureDims} onChange={s.toggleFurnitureDims} />
@@ -194,6 +195,11 @@ export function ControlPanel(): JSX.Element {
           >
             {!IS_TOUCH && <span className="kbd">R</span>} Reset camera position
           </button>
+
+          {/* Attribution required by CC BY 4.0 for the real 3D models */}
+          <p className="px-1 text-[10px] leading-snug text-sand-400">
+            Real 3D furniture: Wayfair LLC / Eric Chadwick via Khronos glTF Sample Assets (CC BY 4.0, CC0).
+          </p>
         </div>
       )}
     </div>

@@ -57,6 +57,7 @@ be public.
 | `F` · `L` · `M` · `O` | Furniture · room labels · measurements · ambient occlusion |
 | `H` | Hide doors near me (open door leaves vanish when you walk up to them) |
 | `X` | Sit down on the nearest sofa / chair (when the prompt shows) · X or any movement stands up |
+| `J` | Real 3D furniture on / off |
 | `T` | Next furniture design style |
 | `C` | Furniture sizes in cm (footprint outline + L × D × H label) |
 | `K` | Appliances & kitchen fronts in cm (fridge, freezer, oven, hob, dishwasher, microwave, hood, sink, TVs, every cabinet door / drawer) |
@@ -88,6 +89,7 @@ apartment-3d/
     │   ├── wallBuilder.ts           Splits wall runs into solids, lintels, sills, colliders
     │   ├── textures.ts              Procedural marble / wood / tile / fabric textures
     │   └── materials.ts             Shared PBR material library
+    ├── data/realModels.ts           Real 3D models per design style
     ├── store/useStore.ts            Zustand store (mode, toggles, speed, teleport)
     ├── store/touchInput.ts          Live joystick / look input from touch
     ├── lib/device.ts                Touch-device detection
@@ -112,6 +114,8 @@ apartment-3d/
         ├── furniture/
         │   ├── primitives.tsx       B / C / Cone / Blob + Chair, Wardrobe, Plant …
         │   ├── StyledPieces.tsx     Sofa, coffee table, bed, nightstand, dining set per style
+        │   ├── RealFurniture.tsx    Loads + fits the real glTF models
+        │   ├── Curtains.tsx         Drapery, sheers, Roman + roller blinds
         │   ├── Furniture.tsx        All rooms together (+ corridor)
         │   ├── LivingRoom.tsx       L-sofa, TV wall, dining, entrance
         │   ├── Bedrooms.tsx         Master, bedroom 2, bedroom 3, dressing room
@@ -189,6 +193,37 @@ style.
 "Furniture sizes (cm)" (or `C`) outlines the footprint of every piece listed
 in `src/data/furnitureLayout.ts` and labels it `length × depth × height cm`
 with its Arabic name.
+
+## Real 3D furniture
+
+With **Real 3D furniture** on (default, key `J`), the living-room sofa and
+armchairs, two plants and a pouf in the TV room are photoreal glTF models
+instead of modelled pieces, matched to each design style:
+
+| Style | Sofa | Armchairs |
+| --- | --- | --- |
+| Warm Modern | wood-frame leather sofa with patterned cushions | mango velvet lounge chair |
+| Scandinavian Light | grey velvet curved sofa | mango velvet lounge chair |
+| Dark Luxury | navy velvet curved sofa | purple-gold damask chair |
+| Japandi | champagne velvet curved sofa | mango velvet lounge chair |
+| Contemporary Grey | black velvet curved sofa | peacock velvet lounge chair |
+
+The models (`public/models/*.glb`, 7.3 MB in total; one style loads about
+2–3 MB) come from the Khronos glTF Sample Assets — Wayfair product models by
+Eric Chadwick, CC BY 4.0 / CC0 — see `public/models/CREDITS.md`. Each model is
+fitted into the same footprint as the piece it replaces, so collisions and
+the size overlay stay correct. `tools/build-models.mjs` regenerates the files
+(bakes the colour variants, WebP textures, meshopt compression; needs
+`npm i -D @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer sharp`).
+
+## Curtains & blinds
+
+`src/components/furniture/Curtains.tsx`: every balcony door and bedroom
+window has a metal rod with finials, a sheer voile over the glass and
+pleated side drapes in the current style's curtain fabric (the walk-through
+half of each sliding door stays clear). The TV-room window, above the corner
+sofa, has sill-length drapes; the kitchen window a Roman blind over the
+sink; the two bathroom windows roller blinds.
 
 ## Sitting
 

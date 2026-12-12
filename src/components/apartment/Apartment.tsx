@@ -7,6 +7,7 @@ import type { Box3D } from '../../data/types';
 import { getBuiltWalls } from '../../lib/wallBuilder';
 import { useStore } from '../../store/useStore';
 import { Furniture } from '../furniture/Furniture';
+import { RealFurniture } from '../furniture/RealFurniture';
 import { StaticMerge } from '../scene/StaticMerge';
 import { DoorLeaf } from './Door';
 import { DetailDims, FurnitureDims, Measurements, RoomLabels } from './Overlays';
@@ -61,6 +62,7 @@ export function Apartment(): JSX.Element {
   const showFurnitureDims = useStore((s) => s.showFurnitureDims);
   const showDetailDims = useStore((s) => s.showDetailDims);
   const style = useStore((s) => s.style);
+  const realFurniture = useStore((s) => s.realFurniture);
 
   const walls = useMemo(() => getBuiltWalls(), []);
   const wallColliders = useMemo(() => walls.flatMap((w) => w.colliders), [walls]);
@@ -91,6 +93,8 @@ export function Apartment(): JSX.Element {
           ))}
         </StaticMerge>
 
+        {showFurniture && realFurniture && <RealFurniture />}
+
         {doorLeaves.map((o) => (
           <DoorLeaf key={o.key} opening={o} />
         ))}
@@ -98,7 +102,7 @@ export function Apartment(): JSX.Element {
         {showFurniture && (
           // key: furniture shapes depend on the design style, so the merged
           // geometry is rebuilt whenever the style changes
-          <StaticMerge key={style}>
+          <StaticMerge key={`${style}-${realFurniture}`}>
             <Furniture />
           </StaticMerge>
         )}

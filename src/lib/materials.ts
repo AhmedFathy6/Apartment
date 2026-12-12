@@ -1,4 +1,4 @@
-import { Color, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
+import { Color, DoubleSide, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
 import type { Texture } from 'three';
 import type { FloorKind } from '../data/types';
 import { fabricTexture, marbleTexture, tileTexture, woodFloorTexture, woodGrainTexture } from './textures';
@@ -69,6 +69,8 @@ export const M = {
   rug: std({ color: '#ffffff', roughness: 1, map: fabricTexture('#d9cfc0', 66) }),
   rugDark: std({ color: '#ffffff', roughness: 1, map: fabricTexture('#9c8f80', 67) }),
   leather: std({ color: '#6d4b34', roughness: 0.55 }),
+  /** Sheer (voile) curtain: light, semi-transparent, lets daylight through. */
+  sheer: new MeshStandardMaterial({ color: '#f8f5ef', roughness: 0.95, transparent: true, opacity: 0.55, side: DoubleSide, depthWrite: false }),
 
   // ---- Metal ----------------------------------------------------------------
   brass: std({ color: '#c8a35a', roughness: 0.28, metalness: 1 }),

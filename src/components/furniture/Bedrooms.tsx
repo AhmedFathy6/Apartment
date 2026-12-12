@@ -1,6 +1,6 @@
 import { M } from '../../lib/materials';
 import { NIGHTSTAND, SOFA } from '../../data/furnitureForms';
-import { B, Blob, Books, C, Chair, Cone, Curtain, Plant, TableLamp, Wardrobe } from './primitives';
+import { B, Blob, Books, C, Chair, Cone, Plant, TableLamp, Wardrobe } from './primitives';
 import { Bed, CoffeeTable, Nightstand, Sofa, useStyle } from './StyledPieces';
 
 /**
@@ -52,8 +52,7 @@ export function TvLounge(): JSX.Element {
       <TableLamp at={[7.6, 4.65]} base={1.13} />
       <Plant at={[8.55, 5.25]} h={1.3} potRad={0.16} pot={M.potDark} />
 
-      {/* Roller blind, half lowered, inside the window head */}
-      <B r={[6.05, 8.99, 7.9, 9.01]} y={[1.75, 2.3]} m={M.curtain} cast={false} />
+
     </group>
   );
 }
@@ -103,9 +102,7 @@ export function Bedroom2(): JSX.Element {
       <Plant at={[5.12, 7.2]} h={0.35} potRad={0.06} />
       <Chair at={[4.35, 6.95]} ry={Math.PI / 2} seat={M.fabricSage} legs={M.oak} />
 
-      {/* Curtains at the balcony slider + plant */}
-      <Curtain r={[2.1, 8.09, 2.5, 8.16]} />
-      <Curtain r={[4.45, 8.09, 4.85, 8.16]} />
+      {/* Plant (curtains: see Curtains.tsx) */}
       <Plant at={[5.0, 7.85]} h={1.2} potRad={0.14} />
     </group>
   );
@@ -159,8 +156,7 @@ export function MasterSuite(): JSX.Element {
       <Plant at={[3.79, 2.32]} h={0.4} potRad={0.07} />
       <Books r={[3.68, 2.85, 3.88, 3.22]} y={0.52} count={5} />
 
-      {/* Curtain at the balcony door */}
-      <Curtain r={[1.47, 4.26, 1.64, 4.33]} />
+
     </group>
   );
 }

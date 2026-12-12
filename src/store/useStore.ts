@@ -49,6 +49,8 @@ interface AppState {
   /** Day / night lighting preset. */
   mode: LightMode;
   showFurniture: boolean;
+  /** Use the real (photoreal glTF) models where available. */
+  realFurniture: boolean;
   showLabels: boolean;
   showMeasurements: boolean;
   /** Furniture footprints + width × depth × height labels in cm. */
@@ -77,6 +79,7 @@ interface AppState {
 
   toggleMode: () => void;
   toggleFurniture: () => void;
+  toggleRealFurniture: () => void;
   toggleLabels: () => void;
   toggleMeasurements: () => void;
   toggleFurnitureDims: () => void;
@@ -103,6 +106,7 @@ export const SPEED_MAX = 6;
 export const useStore = create<AppState>((set) => ({
   mode: 'day',
   showFurniture: true,
+  realFurniture: true,
   showLabels: true,
   showMeasurements: false,
   showFurnitureDims: false,
@@ -120,6 +124,7 @@ export const useStore = create<AppState>((set) => ({
 
   toggleMode: () => set((s) => ({ mode: s.mode === 'day' ? 'night' : 'day' })),
   toggleFurniture: () => set((s) => ({ showFurniture: !s.showFurniture, seatedId: null, nearSeatId: null })),
+  toggleRealFurniture: () => set((s) => ({ realFurniture: !s.realFurniture })),
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
   toggleMeasurements: () => set((s) => ({ showMeasurements: !s.showMeasurements })),
   toggleFurnitureDims: () => set((s) => ({ showFurnitureDims: !s.showFurnitureDims })),
