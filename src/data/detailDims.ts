@@ -39,21 +39,20 @@ export interface DetailDim {
 
 export const DETAIL_DIMS: readonly DetailDim[] = [
   /* ---- Kitchen: north base run (fronts at z = 1.93) ---- */
-  { id: 'k-drawers', labelAr: '3 أدراج · مقاس الدرج', kind: 'front', face: 'z', at: 1.935, out: 1, u: [5.95, 6.68], y: [0.12, 0.84], rows: 3 },
-  { id: 'k-sink-doors', labelAr: 'ضلفتين تحت الحوض · مقاس الضلفة', kind: 'front', face: 'z', at: 1.935, out: 1, u: [6.68, 7.32], y: [0.12, 0.84], cols: 2 },
-  { id: 'k-dishwasher', labelAr: 'غسالة أطباق بلت إن', kind: 'appliance', face: 'z', at: 1.945, out: 1, u: [7.32, 7.92], y: [0.12, 0.84], dims: [0.6, 0.57, 0.84] },
-  { id: 'k-oven', labelAr: 'فرن بلت إن', kind: 'appliance', face: 'z', at: 1.945, out: 1, u: [7.94, 8.54], y: [0.2, 0.82], dims: [0.6, 0.55, 0.62] },
-  { id: 'k-hob', labelAr: 'بوتجاز بلت إن 4 شعلات', kind: 'top', face: 'top', at: 0, out: 1, u: [7.95, 8.53], v: [1.41, 1.91], y: [0.906, 0.906] },
+  { id: 'k-sink-doors', labelAr: 'ضلفتين تحت الحوض · مقاس الضلفة', kind: 'front', face: 'z', at: 1.935, out: 1, u: [6.7, 7.3], y: [0.12, 0.84], cols: 2 },
+  { id: 'k-drawers', labelAr: '3 أدراج · مقاس الدرج', kind: 'front', face: 'z', at: 1.935, out: 1, u: [7.3, 7.62], y: [0.12, 0.84], rows: 3 },
+  { id: 'k-oven', labelAr: 'فرن بلت إن', kind: 'appliance', face: 'z', at: 1.95, out: 1, u: [7.62, 8.22], y: [0.2, 0.82], dims: [0.6, 0.55, 0.62] },
+  { id: 'k-hob', labelAr: 'بوتجاز بلت إن 4 شعلات', kind: 'top', face: 'top', at: 0, out: 1, u: [7.63, 8.21], v: [1.41, 1.91], y: [0.906, 0.906] },
   { id: 'k-sink', labelAr: 'حوض المطبخ', kind: 'top', face: 'top', at: 0, out: 1, u: [6.74, 7.26], v: [1.48, 1.86], y: [0.904, 0.904] },
-  { id: 'k-hood', labelAr: 'شفاط (مع المدخنة)', kind: 'appliance', face: 'z', at: 1.8, out: 1, u: [7.94, 8.54], y: [1.72, 1.8], dims: [0.6, 0.45, 1.28] },
+  { id: 'k-hood', labelAr: 'شفاط (مع المدخنة)', kind: 'appliance', face: 'z', at: 1.7, out: 1, u: [7.62, 8.22], y: [1.72, 1.8], dims: [0.6, 0.35, 1.28] },
 
-  /* ---- Kitchen: north wall cabinets (fronts at z = 1.70) ---- */
-  { id: 'k-wall-left', labelAr: 'ضلفتين علوي · مقاس الضلفة', kind: 'front', face: 'z', at: 1.7, out: 1, u: [5.95, 6.59], y: [1.5, 2.4], cols: 2 },
-  { id: 'k-wall-mid', labelAr: 'ضلفتين علوي · مقاس الضلفة', kind: 'front', face: 'z', at: 1.7, out: 1, u: [7.4, 7.94], y: [1.5, 2.4], cols: 2 },
-  { id: 'k-wall-right', labelAr: 'ضلفة علوي', kind: 'front', face: 'z', at: 1.7, out: 1, u: [8.54, 8.85], y: [1.5, 2.4] },
+  /* ---- Kitchen: north wall uppers ---- */
+  { id: 'k-shelves', labelAr: '3 أرفف مفتوحة (بدل الضلفة جنب التلاجة)', kind: 'top', face: 'top', at: 0, out: 1, u: [5.95, 6.59], v: [1.35, 1.65], y: [1.88, 1.88] },
+  { id: 'k-wall-mid', labelAr: 'ضلفة علوي', kind: 'front', face: 'z', at: 1.7, out: 1, u: [7.4, 7.62], y: [1.5, 2.4] },
+  { id: 'k-wall-right', labelAr: 'ضلفة علوي', kind: 'front', face: 'z', at: 1.7, out: 1, u: [8.22, 8.5], y: [1.5, 2.4] },
 
   /* ---- Kitchen: east run ---- */
-  { id: 'k-east-base', labelAr: 'ضلفتين سفلي · مقاس الضلفة', kind: 'front', face: 'x', at: 8.276, out: -1, u: [1.96, 2.65], y: [0.12, 0.84], cols: 2 },
+  { id: 'k-dishwasher', labelAr: 'غسالة أطباق بلت إن', kind: 'appliance', face: 'x', at: 8.264, out: -1, u: [2.0, 2.6], y: [0.12, 0.84], dims: [0.6, 0.57, 0.84] },
   { id: 'k-east-wall', labelAr: 'ضلفتين علوي · مقاس الضلفة', kind: 'front', face: 'x', at: 8.496, out: -1, u: [1.7, 2.65], y: [1.5, 2.4], cols: 2 },
   { id: 'k-tall-low', labelAr: 'ضلفة الدولاب الطولي (سفلي)', kind: 'front', face: 'x', at: 8.246, out: -1, u: [2.65, 3.25], y: [0.1, 1.19] },
   { id: 'k-microwave', labelAr: 'ميكرويف بلت إن', kind: 'appliance', face: 'x', at: 8.24, out: -1, u: [2.67, 3.23], y: [1.23, 1.69], dims: [0.56, 0.4, 0.46] },

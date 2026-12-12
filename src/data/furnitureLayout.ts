@@ -56,8 +56,8 @@ export const FURNITURE: readonly FurnitureItem[] = [
   { id: 'dr-west', room: 'dressing', label: 'Built-in shelving (west)', labelAr: 'دولاب جانبي', rect: [0.1, 0.65, 0.5, 1.5], height: 2.8, solid: true },
 
   // ---- Kitchen (2.90 × 1.90) — no table ---------------------------------
-  { id: 'k-north', room: 'kitchen', label: 'Counter: drawers · sink · dishwasher · built-in hob + oven', labelAr: 'رخامة: حوض · غسالة أطباق · بوتجاز وفرن', rect: [5.95, 1.35, 8.85, 1.96], height: 0.9, solid: true },
-  { id: 'k-east', room: 'kitchen', label: 'Counter return', labelAr: 'رخامة جانبية', rect: [8.25, 1.96, 8.85, 2.65], height: 0.9, solid: true },
+  { id: 'k-north', room: 'kitchen', label: 'Counter: sink · drawers · built-in hob + oven', labelAr: 'رخامة: حوض · أدراج · بوتجاز وفرن', rect: [5.95, 1.35, 8.85, 1.96], height: 0.9, solid: true },
+  { id: 'k-east', room: 'kitchen', label: 'Counter return + dishwasher', labelAr: 'رخامة جانبية + غسالة أطباق', rect: [8.25, 1.96, 8.85, 2.65], height: 0.9, solid: true },
   { id: 'k-tall', room: 'kitchen', label: 'Tall column + built-in microwave', labelAr: 'دولاب طولي + ميكرويف', rect: [8.25, 2.65, 8.85, 3.25], height: 2.4, solid: true },
   { id: 'k-fridge', room: 'kitchen', label: 'Refrigerator', labelAr: 'ثلاجة', rect: [5.95, 1.97, 6.61, 2.63], height: 1.85, solid: true },
   { id: 'k-freezer', room: 'kitchen', label: 'Upright deep freezer', labelAr: 'ديب فريزر', rect: [5.95, 2.66, 6.61, 3.24], height: 1.85, solid: true },

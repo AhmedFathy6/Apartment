@@ -246,7 +246,7 @@ floors stay crisp. A frame is about 170 k triangles in ~80 draw calls.
 appliances as width × depth × height (washing machine 60 × 60 × 85 under the
 vanity in bathroom 1, fridge 66 × 66 × 185, deep freezer
 58 × 66 × 185, built-in oven 60 × 55 × 62, dishwasher 60 × 57 × 84, built-in
-microwave 56 × 40 × 46, hood 60 × 45 × 128 incl. chimney), the hob and sink as
+microwave 56 × 40 × 46, hood 60 × 35 × 128 incl. chimney), the hob and sink as
 width × depth, TV screens as width × height, and every kitchen door / drawer
 front as width × height of one front. Data: `src/data/detailDims.ts`.
 
@@ -265,12 +265,12 @@ front as width × height of one front. Data: `src/data/detailDims.ts`.
 - **Bathroom 1:** washing machine (60 × 60 × 85) under the vanity counter,
   vessel basin on top, walk-in shower, wall-hung WC.
 - **Kitchen (no table):** refrigerator + upright deep freezer side by side on
-  the wall on your right as you enter; counter run under the window with
-  drawers, sink, dishwasher and a built-in gas hob with its built-in oven
-  below and hood above; counter return + tall column with built-in microwave.
-
-## Notes on the plan interpretation
-
+  the wall on your right as you enter. North wall: closed blind corner behind
+  the fridge, sink with two doors under the window, three drawers, built-in
+  oven with a gas hob above and a flush hood; open shelves above the corner
+  next to the fridge (a hinged door there could not open). East wall: counter
+  return with the dishwasher and a tall column with the built-in microwave.
+  Every door, drawer and appliance door has room to open.
 - Scale was taken from the printed overall dimensions (≈ 103 px/m). Room sizes
   use the printed clear dimensions; partitions are 0.10 m, the east wall 0.20 m
   and the entrance wall 0.30 m, which closes exactly on 13.15 m and 9.30 m.
