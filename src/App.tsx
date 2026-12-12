@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Scene } from './components/scene/Scene';
 import { ControlPanel } from './components/ui/ControlPanel';
-import { Crosshair, RoomInfo, StartOverlay } from './components/ui/Hud';
+import { Crosshair, RoomInfo, SeatPrompt, StartOverlay } from './components/ui/Hud';
 import { MiniMap } from './components/ui/MiniMap';
 import { TouchControls } from './components/ui/TouchControls';
 import { IS_TOUCH } from './lib/device';
@@ -41,6 +41,10 @@ export default function App(): JSX.Element {
           break;
         case 'KeyM':
           s.toggleMeasurements();
+          break;
+        case 'KeyX':
+          if (s.seatedId) s.stand();
+          else if (s.nearSeatId) s.sit(s.nearSeatId);
           break;
         case 'KeyT':
           s.cycleStyle();
@@ -97,7 +101,10 @@ export default function App(): JSX.Element {
           <RoomInfo />
           <ControlPanel />
         </div>
-        <div className="flex items-end justify-end">
+        <div className="flex items-end justify-center gap-3 sm:justify-end">
+          <div className="flex flex-1 justify-center">
+            <SeatPrompt />
+          </div>
           <MiniMap />
         </div>
       </div>

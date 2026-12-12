@@ -1,5 +1,5 @@
 import { M } from '../../lib/materials';
-import { B, C } from './primitives';
+import { B, C, CylZ, Placed } from './primitives';
 
 type R4 = readonly [number, number, number, number];
 
@@ -51,6 +51,43 @@ function Vanity({ r }: VanityProps): JSX.Element {
   );
 }
 
+/**
+ * Vanity with the WASHING MACHINE underneath (bathroom 1, west wall).
+ * Counter 0.62 × 0.70 m at 0.92 m, front-loading washer 60 × 60 × 85 cm
+ * below it (door facing into the room), vessel basin on the counter,
+ * back-lit mirror above. Plan rectangle: x 4.10–4.72, z 2.55–3.25.
+ */
+function VanityWithWasher(): JSX.Element {
+  const FRONT = 4.7; // washer front face (x)
+  const WZ: [number, number] = [2.62, 3.22]; // washer width (z)
+  const wc = (WZ[0] + WZ[1]) / 2;
+  return (
+    <group>
+      {/* Counter on side panels */}
+      <B r={[4.1, 2.55, 4.72, 3.25]} y={[0.88, 0.92]} m={M.marble} />
+      <B r={[4.1, 2.55, 4.72, 2.6]} y={[0, 0.88]} m={M.walnut} />
+      <B r={[4.1, 3.22, 4.72, 3.25]} y={[0, 0.88]} m={M.walnut} />
+      {/* Washing machine body + control panel + porthole door */}
+      <B r={[4.12, WZ[0], FRONT, WZ[1]]} y={[0.02, 0.85]} m={M.ceramic} />
+      <B r={[FRONT, WZ[0] + 0.02, FRONT + 0.004, WZ[1] - 0.02]} y={[0.72, 0.83]} m={M.blackGlass} cast={false} />
+      <Placed at={[FRONT, wc]} ry={Math.PI / 2}>
+        <CylZ at={[0, 0.4, 0.015]} rad={0.2} len={0.03} m={M.chrome} />
+        <CylZ at={[0, 0.4, 0.032]} rad={0.16} len={0.006} m={M.glass} />
+        <CylZ at={[-0.17, 0.77, 0.008]} rad={0.025} len={0.016} m={M.chrome} />
+      </Placed>
+      <B r={[FRONT, WZ[0] + 0.03, FRONT + 0.005, WZ[0] + 0.17]} y={[0.75, 0.8]} m={M.led} cast={false} />
+      {/* Vessel basin + wall tap */}
+      <C at={[4.4, 2.9]} y={[0.92, 1.04]} rad={0.17} m={M.ceramic} />
+      <C at={[4.4, 2.9]} y={[1.035, 1.042]} rad={0.14} m={M.pot} cast={false} />
+      <C at={[4.14, 2.9]} y={[0.92, 1.22]} rad={0.012} m={M.chrome} />
+      <B r={[4.14, 2.89, 4.3, 2.91]} y={[1.2, 1.22]} m={M.chrome} />
+      {/* Back-lit mirror */}
+      <B r={[4.102, 2.6, 4.11, 3.2]} y={[1.17, 2.02]} m={M.led} cast={false} />
+      <B r={[4.11, 2.63, 4.122, 3.17]} y={[1.2, 1.99]} m={M.mirror} cast={false} />
+    </group>
+  );
+}
+
 /** Rain shower set: riser on the wall at (x, z), arm reaching `reach` metres along +X or +Z. */
 function ShowerSet({ x, z, dir }: { x: number; z: number; dir: 'x' | 'z' }): JSX.Element {
   const hx = dir === 'x' ? x + 0.22 : x;
@@ -69,8 +106,8 @@ function ShowerSet({ x, z, dir }: { x: number; z: number; dir: 'x' | 'z' }): JSX
 /**
  * BATHROOM 1 — clear 1.75 × 1.90 m, x 4.10…5.85, z 1.35…3.25
  *   walk-in shower 0.90 × 0.90 in the north-west corner, wall-hung WC on the
- *   north wall under the window, vanity on the west wall, tall storage on the
- *   east wall behind the door.
+ *   north wall under the window, vanity with the WASHING MACHINE under it on
+ *   the west wall, tall storage on the east wall behind the door.
  */
 export function Bathroom1(): JSX.Element {
   return (
@@ -86,7 +123,7 @@ export function Bathroom1(): JSX.Element {
       <ShowerSet x={4.14} z={1.8} dir="x" />
 
       <Toilet cx={5.42} wallZ={1.35} />
-      <Vanity r={[4.1, 2.45, 4.6, 3.2]} />
+      <VanityWithWasher />
 
       {/* Tall storage cabinet */}
       <B r={[5.57, 2.08, 5.85, 2.5]} y={[0.1, 1.9]} m={M.lacquer} />
@@ -98,7 +135,7 @@ export function Bathroom1(): JSX.Element {
       ))}
       <B r={[5.79, 1.66, 5.83, 1.96]} y={[1.05, 1.44]} m={M.linen} />
       {/* Bath mat */}
-      <B r={[4.65, 2.3, 5.15, 2.65]} y={[0.04, 0.05]} m={M.rug} cast={false} />
+      <B r={[4.76, 2.3, 5.2, 2.6]} y={[0, 0.01]} m={M.rug} cast={false} />
     </group>
   );
 }

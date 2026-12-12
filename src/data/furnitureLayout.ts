@@ -63,7 +63,7 @@ export const FURNITURE: readonly FurnitureItem[] = [
   { id: 'k-freezer', room: 'kitchen', label: 'Upright deep freezer', labelAr: 'ديب فريزر', rect: [5.95, 2.66, 6.61, 3.24], height: 1.85, solid: true },
 
   // ---- Bathroom 1 (1.75 × 1.90) -----------------------------------------
-  { id: 'ba1-vanity', room: 'bath1', label: 'Vanity', labelAr: 'وحدة حوض', rect: [4.1, 2.45, 4.6, 3.2], height: 0.85, solid: true },
+  { id: 'ba1-vanity', room: 'bath1', label: 'Vanity + washing machine', labelAr: 'وحدة حوض فوق غسالة الملابس', rect: [4.1, 2.55, 4.72, 3.25], height: 0.92, solid: true },
   { id: 'ba1-wc', room: 'bath1', label: 'WC', labelAr: 'تواليت', rect: [5.24, 1.35, 5.6, 1.95], height: 0.8, solid: false },
   { id: 'ba1-shower', room: 'bath1', label: 'Shower', labelAr: 'شاور', rect: [4.1, 1.35, 5.0, 2.25], height: 0.05, solid: false },
 

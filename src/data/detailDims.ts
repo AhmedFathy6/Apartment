@@ -64,6 +64,9 @@ export const DETAIL_DIMS: readonly DetailDim[] = [
   { id: 'k-freezer', labelAr: 'ديب فريزر', kind: 'appliance', face: 'x', at: 6.614, out: 1, u: [2.66, 3.24], y: [0.02, 1.85], dims: [0.58, 0.66, 1.85] },
   { id: 'k-fridge-top', labelAr: 'ضلفتين فوق الثلاجة · مقاس الضلفة', kind: 'front', face: 'x', at: 6.552, out: 1, u: [1.97, 3.24], y: [1.95, 2.4], cols: 2 },
 
+  /* ---- Bathroom 1 ---- */
+  { id: 'washer', labelAr: 'غسالة ملابس (تحت الحوض)', kind: 'appliance', face: 'x', at: 4.704, out: 1, u: [2.62, 3.22], y: [0.02, 0.85], dims: [0.6, 0.6, 0.85] },
+
   /* ---- Screens ---- */
   { id: 'tv-living', labelAr: 'تلفزيون 65 بوصة (الشاشة)', kind: 'screen', face: 'x', at: 12.858, out: -1, u: [5.28, 6.73], y: [1.02, 1.84] },
   { id: 'tv-room1', labelAr: 'تلفزيون 64 بوصة (الشاشة)', kind: 'screen', face: 'x', at: 8.758, out: -1, u: [6.6, 8.02], y: [1.0, 1.8] },

@@ -1,4 +1,5 @@
 import { CEILING_HEIGHT, ROOMS, roomArea } from '../../data/plan';
+import { SEATS } from '../../data/seats';
 import { IS_TOUCH } from '../../lib/device';
 import { useStore } from '../../store/useStore';
 
@@ -55,6 +56,7 @@ export function StartOverlay(): JSX.Element {
           <ul className="mt-4 space-y-2 text-left text-xs text-sand-100">
             <li>👈 Left thumb: touch and push to walk</li>
             <li>👉 Right thumb: drag to look around</li>
+            <li>🪑 Walk up to a sofa or chair and tap “Sit”</li>
             <li>🗺 Tap the mini-map to jump to a room</li>
             <li>⚙ Controls panel: day / night, furniture, quality</li>
             <li>↻ Landscape mode gives the widest view</li>
@@ -77,11 +79,47 @@ export function StartOverlay(): JSX.Element {
             <span className="kbd">N</span> day / night
           </li>
           <li>
+            <span className="kbd">X</span> sit / stand near a seat
+          </li>
+          <li>
             <span className="kbd">Esc</span> release mouse
           </li>
         </ul>
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * Sit / stand prompt (bottom centre). Desktop: shows the X shortcut.
+ * Phones: it is a button.
+ */
+export function SeatPrompt(): JSX.Element | null {
+  const nearSeatId = useStore((s) => s.nearSeatId);
+  const seatedId = useStore((s) => s.seatedId);
+  const sit = useStore((s) => s.sit);
+  const stand = useStore((s) => s.stand);
+  const locked = useStore((s) => s.locked);
+  if (!locked && !IS_TOUCH) return null;
+
+  const seat = SEATS.find((s) => s.id === (seatedId ?? nearSeatId));
+  if (!seat) return null;
+  const seated = seatedId !== null;
+  const text = seated ? 'قيام' : `اجلس على ${seat.nameAr}`;
+
+  return (
+    <button
+      type="button"
+      onClick={() => (seated ? stand() : sit(seat.id))}
+      className="glass pointer-events-auto mb-1 flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-sand-50 active:scale-95"
+    >
+      {!IS_TOUCH && <span className="kbd">X</span>}
+      <span dir="rtl" lang="ar">
+        {seated ? '🧍 ' : '🪑 '}
+        {text}
+      </span>
+      {seated && !IS_TOUCH && <span className="text-xs font-normal text-sand-300">· W</span>}
+    </button>
   );
 }

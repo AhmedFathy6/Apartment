@@ -4,7 +4,7 @@ import { Bathroom1, Bathroom2 } from './Bathrooms';
 import { Bedroom2, DressingRoom, MasterSuite, TvLounge } from './Bedrooms';
 import { Kitchen } from './Kitchen';
 import { LivingRoom } from './LivingRoom';
-import { B } from './primitives';
+import { B, SoftEdges } from './primitives';
 
 /**
  * All furniture, fixtures and decoration, grouped per room. The whole group
@@ -13,18 +13,21 @@ import { B } from './primitives';
  */
 export function Furniture(): JSX.Element {
   return (
-    <group name="furniture">
-      <LivingRoom />
-      <TvLounge />
-      <Bedroom2 />
-      <MasterSuite />
-      <DressingRoom />
-      <Kitchen />
-      <Bathroom1 />
-      <Bathroom2 />
-      <Balconies />
-      <Corridor />
-    </group>
+    // SoftEdges: every furniture box gets rounded, upholstered / eased edges.
+    <SoftEdges.Provider value>
+      <group name="furniture">
+        <LivingRoom />
+        <TvLounge />
+        <Bedroom2 />
+        <MasterSuite />
+        <DressingRoom />
+        <Kitchen />
+        <Bathroom1 />
+        <Bathroom2 />
+        <Balconies />
+        <Corridor />
+      </group>
+    </SoftEdges.Provider>
   );
 }
 

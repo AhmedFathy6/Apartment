@@ -68,6 +68,10 @@ interface AppState {
   locked: boolean;
   /** Id of the room the player is standing in. */
   currentRoom: string | null;
+  /** Seat the player is sitting on (data/seats.ts), or null when standing. */
+  seatedId: string | null;
+  /** Closest seat within reach (shows the "Sit" prompt), or null. */
+  nearSeatId: string | null;
   /** Set by the UI, consumed by <Player/> on the next physics step. */
   teleportTarget: TeleportTarget | null;
 
@@ -85,6 +89,9 @@ interface AppState {
   setSpeed: (speed: number) => void;
   setLocked: (locked: boolean) => void;
   setCurrentRoom: (id: string | null) => void;
+  sit: (seatId: string) => void;
+  stand: () => void;
+  setNearSeat: (seatId: string | null) => void;
   teleport: (target: TeleportTarget) => void;
   clearTeleport: () => void;
   resetCamera: () => void;
@@ -108,9 +115,11 @@ export const useStore = create<AppState>((set) => ({
   locked: false,
   currentRoom: 'living',
   teleportTarget: null,
+  seatedId: null,
+  nearSeatId: null,
 
   toggleMode: () => set((s) => ({ mode: s.mode === 'day' ? 'night' : 'day' })),
-  toggleFurniture: () => set((s) => ({ showFurniture: !s.showFurniture })),
+  toggleFurniture: () => set((s) => ({ showFurniture: !s.showFurniture, seatedId: null, nearSeatId: null })),
   toggleLabels: () => set((s) => ({ showLabels: !s.showLabels })),
   toggleMeasurements: () => set((s) => ({ showMeasurements: !s.showMeasurements })),
   toggleFurnitureDims: () => set((s) => ({ showFurnitureDims: !s.showFurnitureDims })),
@@ -133,7 +142,10 @@ export const useStore = create<AppState>((set) => ({
   setSpeed: (speed) => set({ speed: Math.min(SPEED_MAX, Math.max(SPEED_MIN, speed)) }),
   setLocked: (locked) => set({ locked }),
   setCurrentRoom: (currentRoom) => set({ currentRoom }),
-  teleport: (teleportTarget) => set({ teleportTarget }),
+  sit: (seatedId) => set({ seatedId }),
+  stand: () => set({ seatedId: null }),
+  setNearSeat: (nearSeatId) => set({ nearSeatId }),
+  teleport: (teleportTarget) => set({ teleportTarget, seatedId: null }),
   clearTeleport: () => set({ teleportTarget: null }),
   resetCamera: () => set({ teleportTarget: { x: SPAWN_WORLD.x, z: SPAWN_WORLD.z, yaw: SPAWN_WORLD.yaw } }),
 }));

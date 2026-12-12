@@ -4,7 +4,9 @@ import { PointerLockControls } from '@react-three/drei';
 import { CapsuleCollider, RigidBody, useAfterPhysicsStep, useBeforePhysicsStep } from '@react-three/rapier';
 import type { RapierRigidBody } from '@react-three/rapier';
 import { Vector3 } from 'three';
+import { SOFA } from '../../data/furnitureForms';
 import { SPAWN_WORLD, roomAt, toPlanX } from '../../data/plan';
+import { SEATS, SIT_RADIUS, seatWorld, seatYaw, seatedEyeHeight } from '../../data/seats';
 import { useKeyboard } from '../../hooks/useKeyboard';
 import { IS_TOUCH } from '../../lib/device';
 import { touchInput } from '../../store/touchInput';
@@ -28,6 +30,11 @@ import { playerState, useStore } from '../../store/useStore';
  *            Space = jump · Esc = release the mouse
  * Touch:     on-screen joystick = move · drag = look (see TouchControls.tsx);
  *            pointer lock is not used on touch devices.
+ *
+ * SITTING: near a seat (data/seats.ts) the HUD offers "Sit" (key X). While
+ * seated the body stays where it stood; only the camera moves to the seat
+ * at seated eye height and turns to face the way the seat faces. Mouse /
+ * drag look still works; X or any movement input stands up again.
  */
 
 const CAPSULE_RADIUS = 0.25;
@@ -63,6 +70,14 @@ export function Player(): JSX.Element {
     camera.position.set(SPAWN_WORLD.x, BODY_CENTRE_Y + EYE_OFFSET, SPAWN_WORLD.z);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [camera]);
+
+  // Sitting down: turn to face the way the seat faces.
+  const seatedId = useStore((s) => s.seatedId);
+  useEffect(() => {
+    const seat = SEATS.find((s) => s.id === seatedId);
+    if (seat) setYaw(seatYaw(seat));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [seatedId]);
 
   // Keyboard turning (works without pointer lock, e.g. on a trackpad) and touch look.
   useFrame((_, delta) => {
@@ -105,6 +120,16 @@ export function Player(): JSX.Element {
     forward.current.normalize();
     right.current.set(-forward.current.z, 0, forward.current.x); // forward rotated 90° clockwise
 
+    // Seated: stay put; any movement input means "stand up".
+    if (useStore.getState().seatedId) {
+      if (Math.abs(moveZ) + Math.abs(moveX) > 0.25) {
+        useStore.getState().stand();
+      } else {
+        rb.setLinvel({ x: 0, y: rb.linvel().y, z: 0 }, true);
+        return;
+      }
+    }
+
     wish.current.set(0, 0, 0).addScaledVector(forward.current, moveZ).addScaledVector(right.current, moveX);
     if (wish.current.lengthSq() > 0) {
       const run = k.has('ShiftLeft') || k.has('ShiftRight') ? RUN_MULTIPLIER : 1;
@@ -133,18 +158,44 @@ export function Player(): JSX.Element {
       return;
     }
 
-    // Camera follows the capsule at eye height.
-    camera.position.set(p.x, p.y + EYE_OFFSET, p.z);
+    const state = useStore.getState();
+    const seat = state.seatedId ? SEATS.find((s) => s.id === state.seatedId) : undefined;
+
+    // Camera follows the capsule at eye height — or sits on the chosen seat.
+    let cx = p.x;
+    let cz = p.z;
+    if (seat) {
+      const w = seatWorld(seat);
+      cx = w.x;
+      cz = w.z;
+      camera.position.set(cx, seatedEyeHeight(seat.kind, SOFA[state.style].seatH), cz);
+    } else {
+      camera.position.set(p.x, p.y + EYE_OFFSET, p.z);
+    }
 
     // Publish position + heading for the mini-map and HUD.
     camera.getWorldDirection(forward.current);
-    playerState.x = p.x;
-    playerState.z = p.z;
+    playerState.x = cx;
+    playerState.z = cz;
     playerState.yaw = Math.atan2(-forward.current.x, -forward.current.z);
 
-    const room = roomAt(toPlanX(p.x), p.z); // room data is in plan coordinates
-    const { currentRoom, setCurrentRoom } = useStore.getState();
-    if (room && room.id !== currentRoom) setCurrentRoom(room.id);
+    const room = roomAt(toPlanX(cx), cz); // room data is in plan coordinates
+    if (room && room.id !== state.currentRoom) state.setCurrentRoom(room.id);
+
+    // Closest seat within reach → "Sit" prompt.
+    let near: string | null = null;
+    if (!seat && state.showFurniture) {
+      let best = SIT_RADIUS * SIT_RADIUS;
+      for (const s of SEATS) {
+        const w = seatWorld(s);
+        const d = (w.x - p.x) ** 2 + (w.z - p.z) ** 2;
+        if (d < best) {
+          best = d;
+          near = s.id;
+        }
+      }
+    }
+    if (near !== state.nearSeatId) state.setNearSeat(near);
   });
 
   return (

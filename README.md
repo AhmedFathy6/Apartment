@@ -56,6 +56,7 @@ be public.
 | `G` | Graphics quality: Low → Medium → High |
 | `F` · `L` · `M` · `O` | Furniture · room labels · measurements · ambient occlusion |
 | `H` | Hide doors near me (open door leaves vanish when you walk up to them) |
+| `X` | Sit down on the nearest sofa / chair (when the prompt shows) · X or any movement stands up |
 | `T` | Next furniture design style |
 | `C` | Furniture sizes in cm (footprint outline + L × D × H label) |
 | `K` | Appliances & kitchen fronts in cm (fridge, freezer, oven, hob, dishwasher, microwave, hood, sink, TVs, every cabinet door / drawer) |
@@ -81,7 +82,8 @@ apartment-3d/
     │   ├── plan.ts                  ★ Room rectangles, walls, openings, spawn point
     │   ├── furnitureLayout.ts       ★ Furniture footprints (placement + collisions)
     │   ├── furnitureForms.ts        Furniture shapes per design style
-    │   └── detailDims.ts            Appliance + kitchen-front sizes
+    │   ├── detailDims.ts            Appliance + kitchen-front sizes
+    │   └── seats.ts                 Places you can sit down
     ├── lib/
     │   ├── wallBuilder.ts           Splits wall runs into solids, lintels, sills, colliders
     │   ├── textures.ts              Procedural marble / wood / tile / fabric textures
@@ -188,10 +190,26 @@ style.
 in `src/data/furnitureLayout.ts` and labels it `length × depth × height cm`
 with its Arabic name.
 
+## Sitting
+
+Walk up to a sofa, armchair, corner sofa, dining or desk chair, the master
+bed bench or a balcony chair: a prompt "اجلس على …" appears (on phones it is
+a button). Press **X** to sit — the camera moves to seated eye height on the
+seat and faces the way the seat faces; you can still look around. **X** or
+any movement stands you up. Seats are listed in `src/data/seats.ts`.
+
+## Realism
+
+All furniture is built with rounded geometry (`SoftEdges` in
+`src/components/furniture/primitives.tsx`): upholstery gets pillowy radii of
+up to 4.5 cm, wood, lacquer, stone and metal a 2–8 mm eased edge. Walls and
+floors stay crisp. A frame is about 170 k triangles in ~80 draw calls.
+
 ## Appliances & kitchen fronts
 
 "Appliances & kitchen fronts (cm)" (or `K`) outlines in orange and labels:
-appliances as width × depth × height (fridge 66 × 66 × 185, deep freezer
+appliances as width × depth × height (washing machine 60 × 60 × 85 under the
+vanity in bathroom 1, fridge 66 × 66 × 185, deep freezer
 58 × 66 × 185, built-in oven 60 × 55 × 62, dishwasher 60 × 57 × 84, built-in
 microwave 56 × 40 × 46, hood 60 × 45 × 128 incl. chimney), the hob and sink as
 width × depth, TV screens as width × height, and every kitchen door / drawer
@@ -209,6 +227,8 @@ front as width × height of one front. Data: `src/data/detailDims.ts`.
   needs ≥ 0.55 m walkways on both sides to reach the dressing room, the
   bathroom and the balcony.
 - **Bedroom 2:** queen bed, wardrobe, study desk.
+- **Bathroom 1:** washing machine (60 × 60 × 85) under the vanity counter,
+  vessel basin on top, walk-in shower, wall-hung WC.
 - **Kitchen (no table):** refrigerator + upright deep freezer side by side on
   the wall on your right as you enter; counter run under the window with
   drawers, sink, dishwasher and a built-in gas hob with its built-in oven

@@ -1,7 +1,8 @@
-import { useMemo } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { BoxGeometry, CylinderGeometry, IcosahedronGeometry, TorusGeometry } from 'three';
-import type { Material } from 'three';
+import type { BufferGeometry, Material } from 'three';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { M } from '../../lib/materials';
 
 /**
@@ -18,7 +19,46 @@ import { M } from '../../lib/materials';
  */
 
 const UNIT_BOX = new BoxGeometry(1, 1, 1);
-const UNIT_CYLINDER = new CylinderGeometry(1, 1, 1, 28);
+const UNIT_CYLINDER = new CylinderGeometry(1, 1, 1, 32);
+
+/* ------------------------------------------------------------------ */
+/* SOFT EDGES — realism pass for furniture                             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Inside <SoftEdges.Provider value>, every box is built with rounded edges
+ * instead of sharp corners: upholstery gets generous, pillowy radii (up to
+ * 4.5 cm), hard materials (wood, lacquer, stone, metal) a small 2–8 mm
+ * eased edge, like real furniture. Architecture (walls, floors) stays
+ * sharp because it is rendered outside the provider.
+ */
+export const SoftEdges = createContext(false);
+
+/** Upholstery & textiles: large, pillowy radii. */
+const SOFT_MATERIALS = new Set<Material>([
+  M.fabric,
+  M.fabricDark,
+  M.fabricTerracotta,
+  M.fabricSage,
+  M.fabricTeal,
+  M.fabricMustard,
+  M.linen,
+  M.curtain,
+  M.leather,
+]);
+/** Surfaces that must stay perfectly flat (glass, mirrors, screens, light strips). */
+const SHARP_MATERIALS = new Set<Material>([M.glass, M.mirror, M.screen, M.blackGlass, M.led, M.downlight, M.rug, M.rugDark]);
+
+const roundedCache = new Map<string, BufferGeometry>();
+function roundedBox(w: number, h: number, d: number, radius: number, segments: number): BufferGeometry {
+  const key = `${w.toFixed(4)}|${h.toFixed(4)}|${d.toFixed(4)}|${radius.toFixed(4)}|${segments}`;
+  let g = roundedCache.get(key);
+  if (!g) {
+    g = new RoundedBoxGeometry(w, h, d, segments, radius);
+    roundedCache.set(key, g);
+  }
+  return g;
+}
 const UNIT_BLOB = new IcosahedronGeometry(1, 1);
 
 type R4 = readonly [number, number, number, number];
@@ -37,6 +77,26 @@ interface BoxProps {
 
 /** Axis-aligned box from a plan rectangle and a height range. */
 export function B({ r, y, m, cast = true }: BoxProps): JSX.Element {
+  const soft = useContext(SoftEdges);
+  const w = Math.abs(r[2] - r[0]);
+  const h = Math.abs(y[1] - y[0]);
+  const d = Math.abs(r[3] - r[1]);
+  if (soft && !SHARP_MATERIALS.has(m)) {
+    const min = Math.min(w, h, d);
+    const pillowy = SOFT_MATERIALS.has(m);
+    const radius = pillowy ? Math.min(0.045, min * 0.42) : Math.min(0.008, min * 0.3);
+    if (radius > 0.0015) {
+      return (
+        <mesh
+          geometry={roundedBox(w, h, d, radius, pillowy ? 3 : 1)}
+          material={m}
+          position={[(r[0] + r[2]) / 2, (y[0] + y[1]) / 2, (r[1] + r[3]) / 2]}
+          castShadow={cast}
+          receiveShadow
+        />
+      );
+    }
+  }
   return (
     <mesh
       geometry={UNIT_BOX}
